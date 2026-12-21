@@ -1,0 +1,38 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Python & Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+venv/
+.venv/
+
+# Runtime User Uploads, Generated Media & Databases
+uploads/*
+!uploads/.gitkeep
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+static/generated/spectrograms/*
+static/generated/covers/*
+*.log
+scratch/
+
+# Large Offline Datasets (download separately via dataset/ scripts)
+dataset/
+data/fer2013/
+
+# Next.js SonicPulse Runtime & Build Artifacts
+web/node_modules/
+web/.next/
+web/out/
+web/*.db
+web/data/*.db*
+*.tsbuildinfo
+web/.env*
+!web/.env.example

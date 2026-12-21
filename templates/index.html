@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0a0a0c">
+  <script>if(window.location.hostname==="127.0.0.1"){try{window.location.replace(window.location.href.replace("://127.0.0.1","://localhost"));}catch(_){}}</script>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>EMOTUNE &amp; AcousticAI Lab — Apple Music Emotion &amp; Genre Studio</title>
+  <!-- Apple Music Style Typography & Favicon -->
+  <link rel="stylesheet" href="/static/css/style.css?v=20261219_emotune">
+  <link rel="stylesheet" href="/static/css/motion.css?v=20261219_emotune">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Branded Preloader Veil (Spline Waveform -> Abstract Spectrum Symbol -> Wordmark) -->
+  <div class="intro-veil" id="intro-veil" role="status" aria-label="Loading AcousticAI Lab" title="Click anywhere or press Escape to enter">
+    <div class="intro-veil-content">
+      <div class="intro-spline-stage" aria-hidden="true">
+        <svg class="intro-wave-svg" viewBox="0 0 240 72" fill="none">
+          <path class="intro-wave-echo" d="M 6 36 C 28 36, 36 14, 54 36 C 72 58, 84 10, 104 36 C 122 60, 136 12, 156 36 C 174 58, 192 22, 212 36 L 234 36" stroke="rgba(255,255,255,0.42)" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="intro-wave-path" d="M 6 36 C 24 36, 38 18, 56 36 C 74 54, 90 12, 110 36 C 128 58, 146 16, 166 36 C 184 54, 198 28, 218 36 L 234 36" stroke="#fa2d48" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="grok-orbital-emblem" style="width: 78px; height: 78px;">
+        <svg class="grok-ring-svg" viewBox="0 0 120 120" fill="none">
+          <circle class="grok-track-ring" cx="60" cy="60" r="48" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+          <path class="grok-arc-sweep" d="M 60 12 A 48 48 0 0 1 108 60" stroke="#fa2d48" stroke-width="2" stroke-linecap="round"/>
+          <path class="grok-arc-secondary" d="M 60 108 A 48 48 0 0 1 12 60" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M56 44v22.5a6.5 6.5 0 1 1-3-5.4V49l13-3v15.5a6.5 6.5 0 1 1-3-5.4V44l-7 0z" fill="#f5f5f7"/>
+        </svg>
+      </div>
+      <div class="intro-wordmark-clip"><div class="intro-brand-title">AcousticAI Lab</div></div>
+      <div class="intro-brand-sub">Deep Spectral Intelligence &bull; 15,395+ Genres</div>
+      <div class="intro-progress-rail"><div class="intro-progress-bar" id="intro-progress-bar"></div></div>
+    </div>
+    <button type="button" class="intro-skip-btn" id="intro-skip-btn">Enter Studio &rarr;</button>
+  </div>
+  <script>setTimeout(function(){var v=document.getElementById('intro-veil');if(v){v.style.pointerEvents='none';v.classList.add('hidden');v.style.display='none';}},1900);</script>
+
+  <!-- Ambient Song-Reactive Underlay (Low-Opacity, Non-Overexposed Dark Layer) -->
+  <div class="vibe-ambient-backdrop" id="vibe-ambient-backdrop"></div>
+
+  <!-- Persistent Hidden HTML5 Audio Element -->
+  <audio id="global-audio-element" preload="metadata"></audio>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- ====================================================================
+         SIDEBAR NAVIGATION
+         ==================================================================== -->
+    <aside class="sidebar" id="app-sidebar">
+      <!-- Brand Header -->
+      <div class="brand-section">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>AcousticAI Lab</h1>
+          <p>Music Intelligence</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu">
+        <div class="nav-active-indicator" id="nav-active-indicator"></div>
+        <div class="nav-category">Platform</div>
+        <a class="nav-link active" data-page="home">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Home
+        </a>
+        <a class="nav-link" data-page="analyzer">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Song &amp; Genre Analyzer
+        </a>
+        <a class="nav-link" data-page="audiolab">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Audio Laboratory
+        </a>
+        <a class="nav-link" data-page="structure">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Structure &amp; Mood
+        </a>
+        <a class="nav-link" data-page="discover">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          Discover
+        </a>
+        <a class="nav-link" data-page="emotion-studio">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          Emotion Studio (Face AI)
+        </a>
+        <a class="nav-link" data-page="emotion-dj">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          EMOTUNE Voice AI
+        </a>
+        <a class="nav-link" data-page="sonicplay">
+          <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"></path><path d="M19 10a7 7 0 0 1-14 0"></path><circle cx="12" cy="19" r="2"></circle></svg>
+          SonicPlay "HEY SONICPLAY"
+        </a>
+        <a class="nav-link" data-page="library">
+          <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          Library &amp; Compare
+        </a>
+
+        <div class="nav-category">Intelligence & Research</div>
+        <a class="nav-link" data-page="dashboard">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          ML Dashboard
+        </a>
+        <a class="nav-link" data-page="about">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          About Project
+        </a>
+        <a class="nav-link" data-page="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.44 1H21a2 2 0 0 1 0 4h-.09c-.67 0-1.18.4-1.51 1z"></path></svg>
+          Settings &amp; Theme
+        </a>
+      </nav>
+
+      <!-- Sidebar Status -->
+      <div class="sidebar-footer">
+        <div style="display: flex; gap: 6px; width: 100%;">
+          <a href="/api/download-guide/pdf" download="AI_Music_Intelligence_Project_Guide.pdf" class="action-pill-btn primary" style="flex: 1; justify-content: center; text-decoration: none; font-size: 11px; padding: 6px 8px;" title="Download Complete Project Guide PDF">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            PDF Guide
+          </a>
+          <a href="/api/download-guide/docx" download="AI_Music_Intelligence_Project_Guide.docx" class="action-pill-btn" style="flex: 1; justify-content: center; text-decoration: none; font-size: 11px; padding: 6px 8px;" title="Download Complete Project Guide Word (.docx)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Word
+          </a>
+        </div>
+        <div class="model-status-badge" id="sidebar-status-badge">
+          <div class="status-dot" id="sidebar-status-dot"></div>
+          <span id="sidebar-status-text">PyTorch CNN Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         MAIN VIEWPORT
+         ==================================================================== -->
+    <main class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" title="Open Navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="header-title-container">
+            <h2 id="current-page-title">Home</h2>
+            <p id="current-page-subtitle">Apple Music-Inspired AI Music Intelligence Studio</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="header-yt-search">
+            <input type="text" id="header-yt-search-input" class="review-input" placeholder="Search 100M+ YouTube songs or paste YouTube URL/ID..." style="padding: 6px 11px; font-size: 12px; min-width: 210px; max-width: 290px;">
+            <button type="button" class="action-pill-btn primary" id="header-yt-search-btn" style="padding: 6px 12px; font-size: 12px;">Play YT</button>
+          </div>
+          <button type="button" class="action-pill-btn sp-header-pill" id="sonicplay-header-pill" title="Open SonicPlay Voice-Activated Analysis">
+            <span class="sp-dot"></span>
+            <span id="sonicplay-header-pill-text">SonicPlay Voice</span>
+          </button>
+          <div class="header-vibe-pill" id="header-vibe-pill" style="display: none;">
+            <span class="vibe-dot" id="header-vibe-dot"></span>
+            <span id="header-vibe-text">Nocturnal Studio</span>
+          </div>
+          <a href="/api/download-guide/pdf" download="AI_Music_Intelligence_Project_Guide.pdf" class="action-pill-btn" style="text-decoration: none;" title="Download Complete PDF Reference Guide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF
+          </a>
+          <button class="quick-upload-btn" id="header-analyze-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Analyze Audio
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Body -->
+      <div class="content-body">
+
+        <!-- ================================================================
+             PAGE 1: HOME
+             ================================================================ -->
+        <section class="page-view active" id="page-home">
+          <!-- Hero Section -->
+          <div class="hero-banner is-revealed" id="home-hero-banner">
+            <div class="hero-bg-waves" aria-hidden="true">
+              <svg viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none">
+                <path class="hero-wave-line-a" d="M-40 190 C 180 90, 360 270, 580 165 C 790 65, 980 240, 1240 135" stroke="rgba(250,45,72,0.34)" stroke-width="1.6"/>
+                <path class="hero-wave-line-b" d="M-40 220 C 210 140, 410 280, 650 185 C 880 95, 1040 215, 1240 165" stroke="rgba(255,255,255,0.16)" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <div class="hero-text">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                <span class="hero-pill hero-stagger-item hero-stagger-1" style="margin-bottom:0;" id="home-greeting-title">Apple Music-Inspired Deep Learning Studio</span>
+                <span class="match-count-badge" id="home-current-emotion-pill">Detected Emotion: Not Active (Start Face AI)</span>
+              </div>
+              <h1 class="epic-reveal is-revealed" id="home-hero-title">Classify Music &amp; Curate Soundtracks by Real-Time Emotion</h1>
+              <p class="hero-stagger-item hero-stagger-2">Combine FER-2013 facial expression detection, 2D Convolutional Neural Networks, AudioSet Transformers, and 100M+ live YouTube streaming in one studio.</p>
+              <div class="hero-cta-group hero-stagger-item hero-stagger-3">
+                <button class="btn-primary" id="hero-emotion-studio-cta">
+                  Open Emotion Studio (Face AI)
+                </button>
+                <button class="btn-secondary" id="hero-analyze-cta">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  Upload &amp; Classify Genre
+                </button>
+                <button class="btn-secondary" id="hero-emotune-cta">
+                  Voice Check-In (EMOTUNE)
+                </button>
+                <button class="btn-secondary" id="hero-discover-cta">
+                  Explore 15,000+ Genres
+                </button>
+              </div>
+            </div>
+            <div class="hero-graphic hero-stagger-item hero-stagger-4">
+              <div class="soundwave-art-card">
+                <div class="equalizer-bars">
+                  <div class="eq-bar"></div>
+                  <div class="eq-bar"></div>
+                  <div class="eq-bar"></div>
+                  <div class="eq-bar"></div>
+                  <div class="eq-bar"></div>
+                  <div class="eq-bar"></div>
+                </div>
+                <span class="soundwave-label">CNN Spectrogram Analysis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Mood-Based Playlists & Recently Played -->
+          <div class="section-header scroll-reveal">
+            <h2 class="epic-reveal">Mood-Based Playlists (Face &amp; Mood AI)</h2>
+          </div>
+          <div class="genres-grid-preview scroll-reveal" id="home-mood-playlists-grid"></div>
+
+          <div class="section-header scroll-reveal">
+            <h2 class="epic-reveal">Recently Played Tracks</h2>
+          </div>
+          <div class="home-recent-grid scroll-reveal" id="home-recent-listens-grid"></div>
+
+          <!-- Section: Recently Analyzed Tracks Summary -->
+          <div class="section-header" id="home-recent-header" style="display: none;">
+            <h2>Recently Analyzed Tracks</h2>
+            <a id="home-open-library-link" style="cursor: pointer;">Library &amp; Compare &rarr;</a>
+          </div>
+          <div class="home-recent-grid" id="home-recent-grid" style="display: none;"></div>
+
+          <!-- Section: Supported Genres Preview -->
+          <div class="section-header scroll-reveal">
+            <h2 class="epic-reveal">Supported Music Genres</h2>
+            <a id="home-view-all-genres">View details &rarr;</a>
+          </div>
+          <div class="genres-grid-preview scroll-reveal" id="home-genres-grid">
+            <!-- Dynamically populated or static cards -->
+          </div>
+
+          <!-- Section: Architectural Highlights -->
+          <div class="section-header scroll-reveal">
+            <h2 class="epic-reveal">Technical Foundations</h2>
+          </div>
+          <div class="features-grid scroll-reveal">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </div>
+              <h3>Log-Mel Spectrograms</h3>
+              <p>Converts raw audio waves into 128-band Mel Spectrograms that map physical Hertz frequencies into perceptually uniform human pitch scales.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              </div>
+              <h3>4-Stage PyTorch CNN</h3>
+              <p>Deep residual convolutional filters extract localized spatial-temporal motifs, followed by Batch Normalization, Dropout, and Adaptive Average Pooling.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h3>Leakage-Free Validation</h3>
+              <p>Strict track-level dataset partitioning guarantees that audio slices from the same original song never leak across training, validation, or test sets.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 2: GENRE ANALYZER
+             ================================================================ -->
+        <section class="page-view" id="page-analyzer">
+          <div class="analyzer-container">
+
+            <!-- Drag and Drop Audio Upload Area -->
+            <div class="upload-card" id="drop-zone">
+              <input type="file" id="audio-file-input" accept=".wav,.mp3,.ogg,.flac,.m4a" style="display: none;">
+              <div class="upload-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              </div>
+              <h3>Drag and Drop Audio Track</h3>
+              <p>Select a song or audio recording to deconstruct and classify its musical genre.</p>
+              <button class="btn-primary" id="browse-files-btn" type="button">Browse Local Files</button>
+              <div class="format-tags" style="margin-top: 24px;">
+                <span class="format-tag">WAV (Preferred)</span>
+                <span class="format-tag">MP3</span>
+                <span class="format-tag">OGG</span>
+                <span class="format-tag">FLAC</span>
+                <span class="format-tag">Up to 50 MB</span>
+              </div>
+            </div>
+
+            <!-- Staged File Card (Hidden until file selected) -->
+            <div class="audio-staging-card" id="audio-staging-card" style="display: none;">
+              <div class="staged-file-header">
+                <div class="staged-file-info">
+                  <div class="staged-file-thumb">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                  </div>
+                  <div class="staged-file-meta">
+                    <h4 id="staged-file-name">filename.wav</h4>
+                    <p id="staged-file-size">0.0 MB &bull; Audio Waveform</p>
+                  </div>
+                </div>
+                <div class="staged-file-actions">
+                  <button class="btn-icon" id="remove-staged-file" title="Remove file">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Audio Waveform Live Canvas Preview -->
+              <div class="waveform-preview-container">
+                <canvas class="waveform-canvas" id="waveform-preview-canvas"></canvas>
+                <div class="staged-player-controls">
+                  <button class="mini-play-btn" id="staged-play-toggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  </button>
+                  <span class="track-time-label" id="staged-time-label">0:00 / 0:00</span>
+                </div>
+              </div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: HTML5 Canvas Bar Waveform Envelope</span>
+                <span class="chart-type-desc">Draws loudness bars over time before analysis so you can inspect song dynamics and trim start/end seconds.</span>
+              </div>
+
+              <!-- Optional Time Segment Selector -->
+              <div class="segment-selector-bar">
+                <div style="font-size: 12px; color: #c7c7cc;">
+                  <strong style="color: #ff8598;">Analysis Window:</strong> Analyze full track (100%) or specify a time segment (seconds)
+                </div>
+                <div class="segment-inputs-row">
+                  <label style="font-size: 11px; color: #8e8e93;">Start (s)</label>
+                  <input type="number" min="0" step="1" placeholder="0" id="seg-start-input" class="segment-input">
+                  <label style="font-size: 11px; color: #8e8e93;">End (s)</label>
+                  <input type="number" min="1" step="1" placeholder="Full" id="seg-end-input" class="segment-input">
+                </div>
+              </div>
+
+              <!-- Action CTA -->
+              <div class="analyze-btn-container">
+                <button class="analyze-music-btn" id="run-analysis-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  Analyze Music
+                </button>
+              </div>
+            </div>
+
+            <!-- Immersive Genuine Audio Analysis Scanner -->
+            <div class="analysis-loading-state" id="analysis-loading-state" aria-busy="true" aria-live="polite">
+              <div class="analysis-scanner-panel">
+                <div class="scanner-wave-stage" aria-hidden="true">
+                  <div class="scanner-beam"></div>
+                  <div class="scanner-freq-bars">
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                    <span class="scanner-bar"></span><span class="scanner-bar"></span>
+                  </div>
+                </div>
+                <div class="grok-scanner-orbit">
+                  <div class="grok-scanner-ring"></div>
+                  <div class="grok-scanner-inner"></div>
+                  <div class="grok-scanner-core"></div>
+                </div>
+                <h4 id="loading-stage-headline">Preparing audio</h4>
+                <p id="loading-stage-text">Uploading waveform stream and initializing backend pipeline...</p>
+                <div class="indeterminate-rail" aria-hidden="true"><div class="indeterminate-runner"></div></div>
+                <div class="analysis-stage-matrix" id="analysis-stage-matrix"></div>
+              </div>
+            </div>
+
+            <!-- Graceful Analysis Error State -->
+            <div class="analysis-error-state" id="analysis-error-state" role="alert">
+              <div class="error-icon-ring">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+              <h4 style="color: #fff; font-size: 18px; margin: 0;">Audio Analysis Could Not Complete</h4>
+              <p id="analysis-error-message" style="color: #a1a1aa; max-width: 480px; margin: 0; font-size: 13.5px;"></p>
+              <div style="display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; justify-content: center;">
+                <button type="button" class="btn-primary" id="analysis-retry-btn">Retry Analysis</button>
+                <button type="button" class="btn-secondary" id="analysis-reset-file-btn">Choose Another Audio</button>
+              </div>
+            </div>
+
+            <!-- Analysis Results Section -->
+            <div class="analysis-results-section" id="analysis-results-section">
+
+              <!-- ================================================================
+                   TOP HERO: DETECTED SONG SHOWCASE (REAL THUMBNAIL + FULL DETAILS)
+                   ================================================================ -->
+              <div class="song-identity-card song-hero-showcase" id="song-identity-card">
+                <div class="song-hero-ambient" id="song-hero-ambient"></div>
+                <div class="song-overview-layout">
+                  <!-- Real Song Thumbnail / Album Artwork Container -->
+                  <div class="album-artwork-box song-hero-art">
+                    <img id="res-album-art-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" alt="Song Thumbnail" class="album-art-img">
+                    <div class="artwork-source-badge" id="res-artwork-source-badge">Studio Cover</div>
+                    <div class="artwork-badge" id="res-version-type">Original Recording</div>
+                  </div>
+
+                  <!-- Complete Detected Song Details -->
+                  <div class="song-overview-details">
+                    <div class="song-hero-pills">
+                      <div class="verified-match-tag" id="res-match-tag-container">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" id="res-match-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <span id="res-match-tag">Acoustic Match</span>
+                      </div>
+                      <div id="res-subgenre-pill" class="subgenre-pill" style="display: none;"></div>
+                      <div id="res-rec-engine" class="engine-pill">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span>Ensemble Neural Analyzer</span>
+                      </div>
+                      <div class="coverage-badge-pill hero-coverage-pill">
+                        <span class="pulsing-green-dot"></span>
+                        <span id="res-coverage-badge">100% Full Song Analyzed</span>
+                      </div>
+                    </div>
+
+                    <h2 class="recognized-song-title" id="res-rec-title">Acoustic Audio Recording</h2>
+                    <p class="recognized-song-artist" id="res-rec-artist">Audio File</p>
+
+                    <!-- Structured Song Credits Strip (Film, Composer, Lyricist, Cast, Label, Language) -->
+                    <div class="song-credits-strip" id="res-hero-credits-row" style="display: none;"></div>
+
+                    <!-- Quick Streaming Links right inside Hero -->
+                    <div class="hero-quick-links" id="res-hero-platform-links"></div>
+
+                    <!-- Report Export, Laboratory Jump & Segment Actions -->
+                    <div class="hero-export-actions">
+                      <button type="button" class="action-pill-btn primary" id="export-json-btn">Export JSON Report</button>
+                      <button type="button" class="action-pill-btn" id="export-md-btn">Export Markdown Summary</button>
+                      <button type="button" class="action-pill-btn" id="open-audiolab-btn">Open Audio Lab Graphs</button>
+                      <button type="button" class="action-pill-btn" id="open-structure-btn">Structure &amp; Mood View</button>
+                      <button type="button" class="action-pill-btn" id="reanalyze-segment-btn">Re-analyze Full / New Segment</button>
+                      <button type="button" class="action-pill-btn primary" id="analyzer-recommend-genre-btn" style="background: linear-gradient(135deg, #fa2d48, #bf5af2); border-color: transparent;">Recommend Songs for This Genre</button>
+                    </div>
+
+                    <!-- Full Structured Song Details Grid -->
+                    <div class="song-details-grid">
+                      <div class="song-detail-tile highlight-tile">
+                        <span class="detail-tile-lbl">Classified Genre</span>
+                        <strong class="detail-tile-val genre-accent" id="res-overview-genre">Classified</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Album / Release</span>
+                        <strong class="detail-tile-val" id="res-album-name">Studio Master</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Release Date</span>
+                        <strong class="detail-tile-val" id="res-release-date">Digital Master</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Duration &amp; Rate</span>
+                        <strong class="detail-tile-val" id="res-hero-duration">--</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Tonal Key</span>
+                        <strong class="detail-tile-val" id="res-rec-key">--</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Scale / Mode</span>
+                        <strong class="detail-tile-val" id="res-musical-scale">--</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Tempo</span>
+                        <strong class="detail-tile-val" id="res-rec-tempo">-- BPM</strong>
+                      </div>
+                      <div class="song-detail-tile">
+                        <span class="detail-tile-lbl">Audio Type &amp; Hash</span>
+                        <strong class="detail-tile-val" id="res-rec-fingerprint">--</strong>
+                        <span class="detail-tile-sub" id="res-audio-type">Musical Recording</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="recognized-song-desc" id="res-rec-desc">
+                  Acoustic deconstruction and spectral landmarks extracted from the audio signal.
+                </p>
+                <p class="recognized-song-desc" id="res-rec-motif-analysis" style="font-size: 12px; color: #a1a1a6; margin-top: 4px; display: none; border-top: none; padding-top: 2px;">
+                </p>
+              </div>
+
+              <!-- Compact 100% Track Coverage & Signal Telemetry Strip -->
+              <div class="coverage-banner compact-telemetry-bar">
+                <div class="coverage-banner-left">
+                  <div class="coverage-banner-text">
+                    <h3 id="res-track-title">Full Audio Deconstruction &amp; Ensemble Inference</h3>
+                    <p id="res-coverage-desc">Dividing every single second (0:00 to end) across 100% of the track, including quiet and silent seconds.</p>
+                  </div>
+                </div>
+                <div class="coverage-banner-stats">
+                  <div class="cov-stat-card highlight-genre-card">
+                    <span class="cov-stat-val genre-name-val" id="res-stat-genre">100% Classical</span>
+                    <span class="cov-stat-lbl" id="res-stat-genre-lbl">Classified Genre</span>
+                  </div>
+                  <div class="cov-stat-card">
+                    <span class="cov-stat-val" id="res-stat-coverage">100%</span>
+                    <span class="cov-stat-lbl">Song Analyzed</span>
+                  </div>
+                  <div class="cov-stat-card">
+                    <span class="cov-stat-val" id="res-stat-slices">--</span>
+                    <span class="cov-stat-lbl">1s Slices Read</span>
+                  </div>
+                  <div class="cov-stat-card">
+                    <span class="cov-stat-val" id="res-stat-duration">--</span>
+                    <span class="cov-stat-lbl">Total Length</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================================================================
+                   SECTION D: CROSS-PLATFORM MATCHES (YouTube, Spotify, Apple, JioSaavn, Amazon, Deezer, SoundCloud)
+                   ================================================================ -->
+              <div class="dashboard-card platform-matches-card" id="platform-matches-section">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow" style="color: #fa2d48; font-weight: 600;">Cross-Platform Distribution & Catalog Matching</div>
+                    <h3>Verified Platform Streaming Releases</h3>
+                    <p>Direct verified recordings, album releases, and direct playback links across all supported music services</p>
+                  </div>
+                  <span class="match-count-badge" id="res-platform-matches-badge">7 Platforms Matched</span>
+                </div>
+
+                <div class="platform-cards-grid" id="platform-matches-grid">
+                  <!-- Populated dynamically: YouTube, Spotify, Apple Music, JioSaavn, Amazon Music, Deezer, SoundCloud -->
+                </div>
+
+                <!-- Multi-Provider Metadata Comparison & Disagreement Check -->
+                <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #06b6d4; font-weight: 700;">Multi-Provider Recognition Cross-Check</span>
+                    <span id="res-provider-agreement-badge" style="font-size: 11px; color: #34d399; font-weight: 600;">--</span>
+                  </div>
+                  <div style="overflow-x: auto;">
+                    <table class="provider-comparison-table">
+                      <thead>
+                        <tr>
+                          <th>Provider</th>
+                          <th>Status</th>
+                          <th>Title</th>
+                          <th>Artist</th>
+                          <th>Album</th>
+                          <th>Genre / Lang</th>
+                        </tr>
+                      </thead>
+                      <tbody id="provider-comparison-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================================================================
+                   SECTION B: DEEP MUSICAL NOTE & HARMONIC PITCH ANALYSIS
+                   ================================================================ -->
+              <div class="dashboard-card musical-analysis-card" id="musical-analysis-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow" style="color: #fa2d48; font-weight: 600;">Second-by-Second Musical Note, Silence &amp; Pitch Deconstruction</div>
+                    <h3>Every-Second Frequencies, Notes, Rests &amp; Chord Timeline</h3>
+                    <p>Strict 1-second slicing across the entire track — reads both active instrumentation and quiet/silent seconds (click any second to play)</p>
+                  </div>
+                </div>
+
+                <!-- Chord Progression Timeline Strip -->
+                <div class="chord-progression-box" style="margin-bottom: 16px; padding: 14px 18px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+                    <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #ffd60a; font-weight: 600;">
+                      Every-Second Harmonic Chord Progression Timeline (1s / Slice)
+                    </span>
+                    <span style="font-size: 11px; color: #86868b;" id="res-chord-count">0 Per-Second Chords</span>
+                  </div>
+                  <div class="chord-timeline-stream" id="res-chord-timeline-stream" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- Continuous Pitch Contour Graph (Chart.js Line) -->
+                <div style="margin-bottom: 16px;">
+                  <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; margin-bottom: 6px;">
+                    Every-Second Melodic Pitch Contour Graph (f<sub>0</sub> Fundamental Frequency • Red = Active, Slate = Quiet/Silent)
+                  </div>
+                  <div style="height: 190px; position: relative;">
+                    <canvas id="pitch-contour-chart"></canvas>
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill">Graph Type: Line Chart (YIN Fundamental Frequency f0 in Hz vs. Time)</span>
+                    <span class="chart-type-desc">Tracks detected musical pitch every second from start to finish (red dots = active voice/instrument, slate = quiet/0 Hz rest).</span>
+                  </div>
+                </div>
+
+                <!-- Live Extracted Music Notes Progression Strip -->
+                <div class="extracted-notes-strip" style="padding: 12px 16px; background: rgba(0, 0, 0, 0.28); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fa2d48" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                      <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #fa2d48; font-weight: 600;">Second-by-Second Music &amp; Silence Progression</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                      <div class="note-filter-tabs" id="note-filter-tabs">
+                        <button type="button" class="note-filter-btn active" data-filter="all">All Seconds</button>
+                        <button type="button" class="note-filter-btn" data-filter="active">Active Music</button>
+                        <button type="button" class="note-filter-btn" data-filter="silent">Quiet / Silent</button>
+                      </div>
+                      <span style="font-size: 11px; color: #86868b;" id="res-rec-note-count">0 Seconds Read</span>
+                    </div>
+                  </div>
+                  <div id="res-rec-notes-display" style="font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 12px; color: #e5e5ea; line-height: 1.6; max-height: 230px; overflow-y: auto; padding-right: 4px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center;">
+                    --
+                  </div>
+                </div>
+
+                <!-- Polyphonic Pitch Classes Bar -->
+                <div style="margin-top: 14px;">
+                  <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; margin-bottom: 8px;">
+                    Simultaneous Polyphonic Pitch Energy Distribution (12 Chromatic Pitch Classes)
+                  </div>
+                  <div class="polyphonic-bars-grid" id="res-polyphonic-pitch-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px;">
+                    <!-- Populated dynamically -->
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill">Graph Type: 12-Class Chromatic Pitch Distribution Bar Grid (C to B)</span>
+                    <span class="chart-type-desc">Shows percentage share of acoustic energy across all 12 musical notes so the track's home key stands out immediately.</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Piano-Roll Visualizer & Chroma Heatmap -->
+                <div class="piano-roll-grid">
+                  <div class="lab-canvas-card">
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #c4b5fd; font-weight: 600; margin-bottom: 8px;">
+                      Piano-Roll Style Note Visualizer (Pitch Range C2–B6 vs Time)
+                    </div>
+                    <canvas id="piano-roll-canvas" width="520" height="175" style="width: 100%; height: 175px; display: block; border-radius: 8px; background: rgba(5,6,10,0.65);"></canvas>
+                    <div class="chart-type-caption">
+                      <span class="chart-type-pill">Graph Type: HTML5 Canvas Piano-Roll MIDI Grid (C2–C7 vs. Time)</span>
+                      <span class="chart-type-desc">Plots detected notes vertically by Musical Instrument Digital Interface octave height and horizontally across playback time.</span>
+                    </div>
+                  </div>
+                  <div class="lab-canvas-card">
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #06b6d4; font-weight: 600; margin-bottom: 8px;">
+                      Chroma Feature Time-Pitch Heatmap (12 Pitch Classes)
+                    </div>
+                    <canvas id="chroma-heatmap-canvas" width="520" height="175" style="width: 100%; height: 175px; display: block; border-radius: 8px; background: rgba(5,6,10,0.65);"></canvas>
+                    <div class="chart-type-caption">
+                      <span class="chart-type-pill">Graph Type: HTML5 Canvas 12×48 Chroma Time-Pitch Heatmap Matrix</span>
+                      <span class="chart-type-desc">Highlights octave-folded pitch energy across 12 pitch classes over 48 time windows to reveal repeating chord loops.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Analysis Limitations Notice -->
+                <div class="analysis-limitation-note" style="margin-top: 14px; font-size: 11.5px; color: #86868b; line-height: 1.5; padding: 10px 14px; background: rgba(255,255,255,0.02); border-radius: 8px; border-left: 3px solid #ff9500;">
+                  <strong style="color: #ff9500;">Analysis Limitations:</strong> In complex commercial audio mixes, overlapping instruments, vocal harmonics, and room acoustics create dense spectral interference. Notes and chords shown are algorithmic estimations with confidence intervals.
+                </div>
+              </div>
+
+              <!-- Result Hero: Top Prediction + Interactive Distribution Chart -->
+              <div class="results-hero-grid">
+                <!-- Top Predicted Genre Card -->
+                <div class="top-genre-card">
+                  <div>
+                    <span class="result-badge">Overall Mean Matched Genre</span>
+                    <h2 class="top-genre-name" id="res-top-genre">Classical</h2>
+                    <div class="top-confidence-score">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span id="res-top-confidence">--%</span> Overall Share
+                    </div>
+                    <div class="secondary-genre-pills" id="res-secondary-genres"></div>
+                    <div class="genre-explanation-box" id="res-genre-explanation">Analyzing key acoustic features driving model predictions...</div>
+                  </div>
+
+                  <!-- Acoustic Features Snapshot -->
+                  <div class="acoustic-metrics-grid">
+                    <div class="acoustic-metric-item">
+                      <span class="acoustic-metric-label">Estimated BPM</span>
+                      <span class="acoustic-metric-val" id="res-bpm">120.0</span>
+                    </div>
+                    <div class="acoustic-metric-item">
+                      <span class="acoustic-metric-label">Duration</span>
+                      <span class="acoustic-metric-val" id="res-duration">30.0s</span>
+                    </div>
+                    <div class="acoustic-metric-item">
+                      <span class="acoustic-metric-label">Sample Rate</span>
+                      <span class="acoustic-metric-val" id="res-sample-rate">22,050 Hz</span>
+                    </div>
+                    <div class="acoustic-metric-item">
+                      <span class="acoustic-metric-label">RMS Energy</span>
+                      <span class="acoustic-metric-val" id="res-energy">0.142</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Probability Distribution Card with Interactive Charts -->
+                <div class="probability-distribution-card">
+                  <div class="distribution-header">
+                    <div>
+                      <h3 id="dist-card-title">100% Overall Mean Genre Distribution (15,310 Genres)</h3>
+                      <span id="dist-card-subtitle">Normalized 100% mean share across the song's top matching styles (all 15,310 evaluated)</span>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                      <div class="note-filter-tabs" id="dist-scope-toggles">
+                        <button type="button" class="note-filter-btn active" data-scope="15k">15k Matched (100%)</button>
+                        <button type="button" class="note-filter-btn" data-scope="gtzan">10-Class Base</button>
+                      </div>
+                      <div class="chart-type-toggles">
+                        <button type="button" class="chart-toggle-btn active" data-chart="bar">Bar</button>
+                        <button type="button" class="chart-toggle-btn" data-chart="doughnut">Donut</button>
+                        <button type="button" class="chart-toggle-btn" data-chart="radar">Radar</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Chart.js Canvas -->
+                  <div class="chart-canvas-container" id="distribution-chart-container" style="height: 245px; position: relative;">
+                    <canvas id="genre-distribution-chart"></canvas>
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill" id="dist-chart-type-pill">Graph Type: Vertical Bar Chart (100% Overall Mean Genre Distribution)</span>
+                    <span class="chart-type-desc" id="dist-chart-type-desc">Splits 100.0% evenly across the top matching global genres (switchable between Bar, Doughnut, Radar, or 10-Class GTZAN neural base).</span>
+                  </div>
+
+                  <!-- Progress Bars Fallback/Detail List -->
+                  <div class="genre-bars-list" id="genre-probabilities-list" style="margin-top: 14px;">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Highest-Classified Subgenres & Micro-Genres from 14,000+ Taxonomy -->
+              <div class="dashboard-card taxonomy-14k-card" id="taxonomy-14k-section">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow" style="color: #fa2d48; font-weight: 700;">Compared Across All 15,310+ Global Genres</div>
+                    <h3>Genres Matching This Song (Full 15,310-Genre Evaluation)</h3>
+                    <p>Click any macro-family pill or search below to inspect every genre and micro-style that matches this particular song</p>
+                  </div>
+                  <span class="match-count-badge" id="taxonomy-14k-count-badge">0 Matched / 15,310 Evaluated</span>
+                </div>
+
+                <div class="macro-filter-bar" id="taxonomy-macro-shares" style="margin-top: 2px; margin-bottom: 6px;"></div>
+
+                <div class="chart-canvas-container" style="height: 280px; position: relative; margin-top: 4px;">
+                  <canvas id="taxonomy-14k-chart"></canvas>
+                </div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Horizontal Ranked Bar Chart (Acoustic Fit % Across 15,395 Genres)</span>
+                  <span class="chart-type-desc">Ranks the highest-matching global micro-genres by acoustic similarity score, regional tradition, and tempo fit.</span>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+                  <span style="font-size: 11.5px; color: #8e8e93; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;" id="song-taxonomy-list-title">Matching Genres for This Track (Click to Inspect)</span>
+                  <input type="text" id="song-taxonomy-filter" class="review-input" placeholder="Search matching genres for this song..." style="width: 245px; padding: 6px 12px; font-size: 12px;">
+                </div>
+                <div class="taxonomy-top-grid" id="taxonomy-top-grid"></div>
+              </div>
+
+              <!-- Temporal Genre Evolution Graph across Full Song Timeline -->
+              <div class="dashboard-card timeline-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow">Temporal Dynamics • Every-Second 100% Track Timeline</div>
+                    <h3>Second-by-Second Genre &amp; Activity Evolution Graph</h3>
+                    <p>Continuous probability trajectory across every 1-second window of the song (including quiet/silent passages)</p>
+                  </div>
+                  <div class="timeline-hover-indicator" id="timeline-hover-badge">
+                    <span class="dot-indicator"></span>
+                    <span id="timeline-hover-text">Hover or play track to scrub timeline</span>
+                  </div>
+                </div>
+                <div class="chart-canvas-container" style="height: 280px; position: relative; margin-top: 12px;">
+                  <canvas id="timeline-evolution-chart"></canvas>
+                </div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Multi-Line Time-Series Timeline (1-Second Slices vs. Probability %)</span>
+                  <span class="chart-type-desc">Traces how top genre predictions shift every second across the full recording alongside live note and chord detections.</span>
+                </div>
+              </div>
+
+              <!-- Analytics Subgrid: Acoustic Audio DNA Radar & Spectrogram -->
+              <div class="analytics-sub-grid">
+                <!-- Acoustic Radar Chart -->
+                <div class="dashboard-card acoustic-radar-card">
+                  <div class="chart-card-header">
+                    <div>
+                      <div class="card-eyebrow">Acoustic Signature</div>
+                      <h3>Acoustic Audio DNA</h3>
+                      <p>Multi-dimensional radar decomposing timbre, energy, attack, and harmony</p>
+                    </div>
+                  </div>
+                  <div class="chart-canvas-container" style="height: 290px; position: relative; margin-top: 8px;">
+                    <canvas id="acoustic-radar-chart"></canvas>
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill">Graph Type: 6-Axis Polar Spider Radar Chart (0–100 Scale)</span>
+                    <span class="chart-type-desc">Maps Rhythmic Drive, Acoustic Energy, Spectral Brightness, Percussive Attack, Dynamic Contrast, and Harmonic Richness together.</span>
+                  </div>
+                </div>
+
+                <!-- Mel Spectrogram Visualization Card -->
+                <div class="spectrogram-card">
+                  <div class="spectrogram-header">
+                    <div>
+                      <div class="card-eyebrow">Time-Frequency Transform</div>
+                      <h3>Log-Mel Power Spectrogram (100% Full Song)</h3>
+                    </div>
+                    <button class="btn-secondary" id="expand-spectrogram-btn" style="padding: 6px 14px; font-size: 12px;">Zoom Spectrogram</button>
+                  </div>
+                  <div class="spectrogram-image-wrapper">
+                    <img id="res-spectrogram-img" src="" alt="Mel Spectrogram Analysis">
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill">Graph Type: 2D Log-Mel Time-Frequency Heatmap Image (PNG)</span>
+                    <span class="chart-type-desc">Displays 128 logarithmic Mel pitch bands (20 Hz–11 kHz) colored by Decibel loudness — the exact visual input read by our CNN.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accurate Acoustic Instrument Detection Card -->
+              <div class="dashboard-card instruments-card" id="instruments-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow">Spectral Filterbank & Overtone Analysis</div>
+                    <h3>Accurate Instrument Detection & Presence Breakdown</h3>
+                    <p>Precise acoustic presence values derived from multi-band resonance, harmonic formants, and transient attack profiles</p>
+                  </div>
+                  <div class="orchestration-type-badge" id="res-orchestration-type">Full Symphonic Classical Orchestra</div>
+                </div>
+
+                <!-- Instrument Presence List -->
+                <div class="instruments-uncertainty-box" id="instruments-uncertainty-box" style="display: none; margin-bottom: 14px; padding: 12px 16px; background: rgba(255, 149, 0, 0.08); border-radius: 10px; border-left: 3px solid #ff9500; font-size: 12px; color: #ff9500; line-height: 1.5;">
+                </div>
+
+                <div class="instruments-presence-grid" id="instruments-presence-list">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- Instrument Confidence & Section Activity Timeline Chart -->
+                <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06);">
+                  <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #06b6d4; font-weight: 600; margin-bottom: 8px;">
+                    Instrument Activity Timeline Across Track Sections
+                  </div>
+                  <div style="height: 210px; position: relative;">
+                    <canvas id="instrument-timeline-chart"></canvas>
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill">Graph Type: Multi-Line Instrument Presence Timeline (Sections vs. Activity %)</span>
+                    <span class="chart-type-desc">Shows how strongly detected instruments appear across each section of the song using Harmonic-Percussive and AudioSet neural cues.</span>
+                  </div>
+                </div>
+
+                <!-- Multi-Band Frequency Energy Strip -->
+                <div class="frequency-bands-section">
+                  <div class="freq-bands-title">Frequency Register Energy Distribution</div>
+                  <div class="freq-bands-grid" id="frequency-energy-grid">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real User Reviews & AI Sentiment Intelligence Card -->
+              <div class="dashboard-card reviews-card" id="reviews-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow">Multi-Source Perception & Social Proof</div>
+                    <h3>Listener Reviews & AI Sentiment Analysis</h3>
+                    <p>Live public reviews fetched from YouTube comments, Google Reviews &amp; News press, CritiqueBrainz, Wikipedia Critics, and website listeners</p>
+                  </div>
+                </div>
+
+                <!-- Reviews Summary Hero Banner -->
+                <div class="reviews-summary-hero">
+                  <div class="reviews-rating-box">
+                    <div class="rating-number" id="reviews-avg-rating">--</div>
+                    <div class="rating-stars" id="reviews-stars-visual">☆☆☆☆☆</div>
+                    <div class="rating-count" id="reviews-count-label">No reviews recorded</div>
+                  </div>
+
+                  <!-- Sentiment Distribution Meters -->
+                  <div class="sentiment-meters-box">
+                    <div class="sentiment-meter-row">
+                      <span class="sent-lbl positive-lbl">Positive (<span id="sent-pos-val">0.0%</span>)</span>
+                      <div class="sent-track"><div class="sent-fill positive-fill" id="sent-pos-fill" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="sentiment-meter-row">
+                      <span class="sent-lbl neutral-lbl">Neutral (<span id="sent-neu-val">0.0%</span>)</span>
+                      <div class="sent-track"><div class="sent-fill neutral-fill" id="sent-neu-fill" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="sentiment-meter-row">
+                      <span class="sent-lbl negative-lbl">Negative (<span id="sent-neg-val">0.0%</span>)</span>
+                      <div class="sent-track"><div class="sent-fill negative-fill" id="sent-neg-fill" style="width: 0%;"></div></div>
+                    </div>
+                  </div>
+
+                  <!-- AI Consensus Synthesizer -->
+                  <div class="reviews-ai-synthesis">
+                    <div class="ai-consensus-tag">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                      AI Perception Summary
+                    </div>
+                    <p id="reviews-ai-summary">
+                      Listener reviews and ratings are available for commercial catalog releases. Custom and normal audio files remain unrated.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Interactive Ratings Graph & Sentiment Visualizer Section -->
+                <div class="ratings-graph-section" id="ratings-graph-section">
+                  <div class="ratings-graph-header">
+                    <div class="ratings-graph-title-box">
+                      <div class="card-eyebrow" style="color: #fa2d48; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Listener Intelligence Analytics</div>
+                      <h4>Multi-Platform Ratings Graph & Sentiment Breakdown</h4>
+                      <p>Visualizing star ratings distribution, social platform perception, and emotional polarity</p>
+                    </div>
+                    <div class="ratings-chart-toggles">
+                      <button type="button" class="ratings-toggle-btn active" data-chart="stars">Ratings Distribution</button>
+                      <button type="button" class="ratings-toggle-btn" data-chart="platforms">Platforms Comparison</button>
+                      <button type="button" class="ratings-toggle-btn" data-chart="sentiment">Sentiment Polarity</button>
+                    </div>
+                  </div>
+
+                  <!-- Ratings & Sentiment Chart.js Canvas -->
+                  <div class="ratings-chart-canvas-box" id="ratings-chart-container">
+                    <canvas id="reviews-ratings-chart"></canvas>
+                  </div>
+                  <div class="chart-type-caption">
+                    <span class="chart-type-pill" id="ratings-chart-type-pill">Graph Type: Clickable Horizontal Bar Chart (Star Ratings Distribution)</span>
+                    <span class="chart-type-desc" id="ratings-chart-type-desc">Displays clickable 5-star to 1-star listener counts (switchable between Star Bars, Platform Average Bars, and Sentiment Doughnut).</span>
+                  </div>
+
+                  <!-- Emotional Perception Tags Cloud -->
+                  <div>
+                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; margin-bottom: 6px;">
+                      Dominant Emotional Perceptions & Reactions
+                    </div>
+                    <div class="emotional-tags-grid" id="emotional-tags-grid">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Two-Column Review Layout: Submission Form + Reviews Feed -->
+                <div class="reviews-interactive-grid">
+                  <!-- Left: Interactive Review Submission Form -->
+                  <div class="review-submission-box">
+                    <h4>Share Your Real Review</h4>
+                    <p>Submit your reaction to this track. Our AI evaluates your emotional sentiment in real time.</p>
+
+                    <form id="user-review-form" onsubmit="return false;">
+                      <div class="form-group">
+                        <label>Your Star Rating</label>
+                        <div class="star-rating-picker" id="star-picker">
+                          <span class="star-btn active" data-val="1">★</span>
+                          <span class="star-btn active" data-val="2">★</span>
+                          <span class="star-btn active" data-val="3">★</span>
+                          <span class="star-btn active" data-val="4">★</span>
+                          <span class="star-btn active" data-val="5">★</span>
+                          <span class="star-selected-text" id="star-selected-text">5 / 5 Stars (Masterpiece)</span>
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="review-username">Your Name / Listener Handle</label>
+                        <input type="text" id="review-username" class="review-input" placeholder="e.g. ClassicalFan24">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="review-text-input">Your Review</label>
+                        <textarea id="review-text-input" class="review-textarea" rows="3" placeholder="What do you feel about this song? How is the tempo, crescendo, and instrumentation?"></textarea>
+                      </div>
+
+                      <button type="button" class="btn-primary" id="submit-review-btn" style="width: 100%;">
+                        Submit Review with Instant AI Sentiment
+                      </button>
+                    </form>
+                  </div>
+
+                  <!-- Right: Real Multi-Source Reviews Stream -->
+                  <div class="reviews-feed-box">
+                    <div class="reviews-feed-header">
+                      <h4>Live Listener &amp; Public Web Reviews</h4>
+                      <span class="feed-count-badge" id="feed-count-badge">YouTube &amp; Website Users</span>
+                    </div>
+
+                    <!-- Platform Filter Chips -->
+                    <div class="platform-filters-bar" id="platform-filters-bar">
+                      <button type="button" class="platform-filter-chip active" data-platform="all">
+                        <span>All Real Sources</span>
+                      </button>
+                      <button type="button" class="platform-filter-chip" data-platform="youtube">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        <span>YouTube Comments</span>
+                      </button>
+                      <button type="button" class="platform-filter-chip" data-platform="google">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="#4285F4"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
+                        <span>Google Reviews</span>
+                      </button>
+                      <button type="button" class="platform-filter-chip" data-platform="critics">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <span>Critics &amp; Wiki</span>
+                      </button>
+                      <button type="button" class="platform-filter-chip" data-platform="listener">
+                        <span>Website Users</span>
+                      </button>
+                    </div>
+
+                    <!-- Star Rating Filter Chips -->
+                    <div class="star-filters-bar" id="star-filters-bar">
+                      <button type="button" class="star-filter-chip active" data-stars="all">
+                        <span>All Star Ratings</span>
+                      </button>
+                      <button type="button" class="star-filter-chip" data-stars="5">
+                        <span class="star-chip-stars">★★★★★</span>
+                        <span>5 Stars</span>
+                        <span class="star-chip-count" id="star-count-badge-5"></span>
+                      </button>
+                      <button type="button" class="star-filter-chip" data-stars="4">
+                        <span class="star-chip-stars">★★★★☆</span>
+                        <span>4 Stars</span>
+                        <span class="star-chip-count" id="star-count-badge-4"></span>
+                      </button>
+                      <button type="button" class="star-filter-chip" data-stars="3">
+                        <span class="star-chip-stars">★★★☆☆</span>
+                        <span>3 Stars</span>
+                        <span class="star-chip-count" id="star-count-badge-3"></span>
+                      </button>
+                      <button type="button" class="star-filter-chip" data-stars="2">
+                        <span class="star-chip-stars">★★☆☆☆</span>
+                        <span>2 Stars</span>
+                        <span class="star-chip-count" id="star-count-badge-2"></span>
+                      </button>
+                      <button type="button" class="star-filter-chip" data-stars="1">
+                        <span class="star-chip-stars">★☆☆☆☆</span>
+                        <span>1 Star</span>
+                        <span class="star-chip-count" id="star-count-badge-1"></span>
+                      </button>
+                    </div>
+
+                    <div class="reviews-cards-stream" id="reviews-cards-stream">
+                      <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Most Mentioned Musical Elements & Instruments -->
+                    <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06);">
+                      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; margin-bottom: 6px;">
+                        Frequently Mentioned Instruments & Musical Elements in Reviews
+                      </div>
+                      <div id="mentioned-topics-tags" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <!-- Populated dynamically -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- ================================================================
+                   SECTION F: AI MUSIC INTELLIGENCE EXECUTIVE INSIGHTS
+                   ================================================================ -->
+              <div class="dashboard-card ai-insights-card" id="ai-insights-card">
+                <div class="chart-card-header">
+                  <div>
+                    <div class="card-eyebrow" style="color: #30d158; font-weight: 600;">Executive Intelligence Report</div>
+                    <h3>AI Music Insights & Comprehensive Synthesis</h3>
+                    <p>Holistic musical deconstruction, timbral staging, audience perception, and curatorial summary</p>
+                  </div>
+                  <div class="verified-ai-badge" style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #30d158; background: rgba(48,209,88,0.12); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(48,209,88,0.3);">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <span>Autonomous AI Synthesis</span>
+                  </div>
+                </div>
+
+                <div class="ai-insights-grid">
+                  <div class="insight-pillar-card">
+                    <div class="insight-pillar-icon" style="color: #fa2d48;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    </div>
+                    <h4>Musical Characteristics</h4>
+                    <p id="insight-musicality">Analyzing harmonic key center, scale mode, tempo curve, and dynamic growth...</p>
+                  </div>
+
+                  <div class="insight-pillar-card">
+                    <div class="insight-pillar-icon" style="color: #ff9500;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg>
+                    </div>
+                    <h4>Instrumentation & Arrangement</h4>
+                    <p id="insight-orchestration">Evaluating acoustic overtone presence, lead vs accompaniment instruments...</p>
+                  </div>
+
+                  <div class="insight-pillar-card">
+                    <div class="insight-pillar-icon" style="color: #30d158;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h4>Audience Feedback & Reception</h4>
+                    <p id="insight-audience">Consolidating verified multi-platform reviews and emotional sentiment...</p>
+                  </div>
+
+                  <div class="insight-pillar-card">
+                    <div class="insight-pillar-icon" style="color: #bf5af2;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <h4>Curatorial Recommendation</h4>
+                    <p id="insight-recommendation">Determining playlist affinity, contextual listening scenarios, and mood profiles...</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Academic Disclaimer Box -->
+              <div class="results-disclaimer-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span id="res-disclaimer-text">Model confidence reflects learned statistical patterns and spectral textures from the GTZAN dataset, evaluated across 100% of the track duration.</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 3: AUDIO ANALYSIS LABORATORY (REAL MIR TELEMETRY CHARTS)
+             ================================================================ -->
+        <section class="page-view" id="page-audiolab">
+          <div class="discover-header-block">
+            <h2>Audio Analysis Laboratory</h2>
+            <p>Quantitative time-domain and frequency-domain signal telemetry extracted directly from the analyzed waveform.</p>
+          </div>
+
+          <div id="audiolab-empty-state" class="dashboard-card" style="text-align: center; padding: 36px;">
+            <svg class="empty-wave-illustration" viewBox="0 0 140 44" fill="none" aria-hidden="true">
+              <path class="empty-wave-stroke" d="M4 22 C 18 22, 24 8, 36 22 C 48 36, 56 6, 70 22 C 84 38, 94 10, 106 22 C 118 34, 126 16, 136 22" stroke="#fa2d48" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <h3 class="epic-reveal" style="margin-bottom: 8px;">No Active Audio Loaded in Laboratory</h3>
+            <p style="color: #94a3b8; margin-bottom: 16px;">Upload an audio file in Song &amp; Genre Analyzer or select a recording from Library &amp; Compare to inspect all signal graphs.</p>
+            <button type="button" class="btn-primary" id="audiolab-goto-analyzer-btn">Go to Analyzer</button>
+          </div>
+
+          <div id="audiolab-active-content" style="display: none;">
+            <div class="audiolab-charts-grid">
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Time Domain</div><h3>Audio Waveform Envelope &amp; RMS Energy</h3><p>Peak amplitude and Root-Mean-Square level across each second (click or hover for exact values)</p></div></div>
+                <div style="height: 215px; position: relative;"><canvas id="lab-waveform-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Dual-Line Envelope &amp; Root Mean Square (RMS) Time Chart</span>
+                  <span class="chart-type-desc">Overlays instantaneous peak spikes with average Root Mean Square loudness every second to show compression and dynamics.</span>
+                </div>
+              </div>
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Frequency Domain</div><h3>STFT Frequency Spectrum (Hz vs dB)</h3><p>Average Short-Time Fourier Transform spectral magnitude profile from 30 Hz sub-bass to 11 kHz</p></div></div>
+                <div style="height: 215px; position: relative;"><canvas id="lab-stft-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: 36-Bin Short-Time Fourier Transform (STFT) Spectrum Line Graph</span>
+                  <span class="chart-type-desc">Plots decibel strength from 30 Hz sub-bass to 11 kHz treble so you can compare low-end bass against vocal and cymbal presence.</span>
+                </div>
+              </div>
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Cepstral Profile</div><h3>MFCC Coefficients (1–13 Mean &amp; Variance)</h3><p>Mel-Frequency Cepstral Coefficients capturing timbral envelope and formant texture</p></div></div>
+                <div style="height: 215px; position: relative;"><canvas id="lab-mfcc-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Grouped Bar Chart (MFCC 1–13 Mean vs. Standard Deviation)</span>
+                  <span class="chart-type-desc">Measures Mel-Frequency Cepstral Coefficients (tone color features) alongside their variation across the track.</span>
+                </div>
+              </div>
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Brightness &amp; Rolloff</div><h3>Spectral Centroid &amp; Spectral Rolloff</h3><p>Center of spectral mass and 85% energy cutoff frequency (Hz) across every second</p></div></div>
+                <div style="height: 215px; position: relative;"><canvas id="lab-centroid-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Dual-Line Frequency Brightness Chart (Hertz vs. Time)</span>
+                  <span class="chart-type-desc">Tracks spectral brightness center (Centroid Hz) and the 85% high-frequency energy cutoff (Rolloff Hz) across every second.</span>
+                </div>
+              </div>
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Noisiness &amp; Spread</div><h3>Zero Crossing Rate &amp; Spectral Bandwidth</h3><p>Signal sign-change density (percussive/fricative cue) and spectral bandwidth (Hz)</p></div></div>
+                <div style="height: 215px; position: relative;"><canvas id="lab-zcr-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Dual-Y-Axis Line Chart (ZCR Left Axis &amp; Bandwidth Hz Right Axis)</span>
+                  <span class="chart-type-desc">Correlates Zero Crossing Rate noisiness with Spectral Bandwidth frequency spread to expose hi-hats, snares, and guitar crunch.</span>
+                </div>
+              </div>
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Rhythmic Pulse</div><h3>Tempo &amp; Detected Beat Intervals</h3><p id="lab-tempo-subtitle">Estimated BPM, pulse stability, and beat onset spacing</p></div></div>
+                <div style="height: 215px; position: relative;"><canvas id="lab-beats-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: Inter-Beat Interval (IBI) Tempo Stability Line Chart</span>
+                  <span class="chart-type-desc">Plots exact elapsed seconds between detected drum beats over time alongside Beats Per Minute (BPM) stability.</span>
+                </div>
+              </div>
+            </div>
+            <div class="dashboard-card" style="margin-top: 18px;">
+              <div class="spectrogram-header">
+                <div>
+                  <div class="card-eyebrow">Time-Frequency Matrix</div>
+                  <h3>Full-Duration Log-Mel Power Spectrogram</h3>
+                </div>
+                <button type="button" class="btn-secondary" id="lab-expand-spectrogram-btn" style="padding: 6px 14px; font-size: 12px;">Zoom Spectrogram</button>
+              </div>
+              <div class="spectrogram-image-wrapper"><img id="lab-spectrogram-img" src="" alt="Log-Mel Spectrogram"></div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Full-Duration 128-Band Log-Mel Power Spectrogram (PNG Heatmap)</span>
+                <span class="chart-type-desc">Visualizes logarithmic Mel frequency intensity across 100% of the recording in Decibels for detailed engineering inspection.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 4: SONG STRUCTURE & EMOTIONAL MOOD ESTIMATES
+             ================================================================ -->
+        <section class="page-view" id="page-structure">
+          <div class="discover-header-block">
+            <h2>Song Structure &amp; Emotional Mood Estimation</h2>
+            <p>Signal-derived musical section breakdown (Intro, Verse, Chorus, Bridge, Outro) and quantitative psychoacoustic estimates.</p>
+          </div>
+
+          <div id="structure-empty-state" class="dashboard-card" style="text-align: center; padding: 36px;">
+            <svg class="empty-wave-illustration" viewBox="0 0 140 44" fill="none" aria-hidden="true">
+              <path class="empty-wave-stroke" d="M4 22 C 20 10, 32 34, 48 22 C 64 10, 76 34, 92 22 C 108 10, 120 34, 136 22" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <h3 class="epic-reveal" style="margin-bottom: 8px;">No Analyzed Recording Selected</h3>
+            <p style="color: #94a3b8; margin-bottom: 16px;">Analyze a song or open a history track to view structural sections, energy flow, danceability, valence, and mood scores.</p>
+            <button type="button" class="btn-primary" id="structure-goto-analyzer-btn">Go to Analyzer</button>
+          </div>
+
+          <div id="structure-active-content" style="display: none;">
+            <div class="dashboard-card" style="margin-bottom: 18px;">
+              <div class="chart-card-header">
+                <div>
+                  <div class="card-eyebrow" style="color: #06b6d4;">Estimated Song Architecture (Click Section to Play)</div>
+                  <h3>Musical Structure Timeline (Intro • Verse • Chorus • Bridge • Outro)</h3>
+                </div>
+                <span class="orchestration-type-badge" id="struct-primary-mood-badge">Mood Estimate: Balanced</span>
+              </div>
+              <div class="structure-timeline-strip" id="structure-sections-strip"></div>
+              <div style="height: 210px; position: relative; margin-top: 16px;">
+                <canvas id="structure-energy-chart"></canvas>
+              </div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Continuous Area Line Chart (RMS Loudness Curve Across Sections)</span>
+                <span class="chart-type-desc">Maps track dynamic intensity over time behind Intro, Verse, Chorus, Bridge, and Outro markers to show structural build-ups.</span>
+              </div>
+            </div>
+
+            <div class="analytics-sub-grid">
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Model-Estimated Attributes</div><h3>Energy, Danceability, Acousticness &amp; Valence</h3></div></div>
+                <div class="mood-attributes-grid" id="mood-attributes-grid"></div>
+              </div>
+              <div class="dashboard-card">
+                <div class="chart-card-header"><div><div class="card-eyebrow">Estimated Emotional Profile</div><h3>Perceived Musical Mood Distribution</h3></div></div>
+                <div style="height: 260px; position: relative;"><canvas id="mood-scores-chart"></canvas></div>
+                <div class="chart-type-caption">
+                  <span class="chart-type-pill">Graph Type: 7-Axis Polar Spider Radar Chart (0–100 Mood Estimates)</span>
+                  <span class="chart-type-desc">Evaluates Energetic, Happy, Dramatic, Calm, Romantic, Dark, and Sad estimates simultaneously from tempo, brightness, groove, and loudness.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="results-disclaimer-box" style="margin-top: 14px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span id="structure-estimation-disclaimer">Structural section labels, danceability, valence, and mood scores are algorithmic acoustic estimates, not objective musicological annotations.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 5: DISCOVER (21 CORE + 15,000+ GLOBAL GENRE TAXONOMY)
+             ================================================================ -->
+        <section class="page-view" id="page-discover">
+          <div class="discover-header-block">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <h2>Apple Music Browse &amp; 15,000+ Genre Directory</h2>
+                <p>Explore the 10 trained GTZAN classes, 11 world/catalog categories, and search all 15,000+ global genres &amp; micro-styles.</p>
+              </div>
+              <span class="match-count-badge" id="discover-total-badge">15,310 Genres Indexed</span>
+            </div>
+          </div>
+
+          <!-- Searchable 14,000+ Global Genre Explorer -->
+          <div class="discover-taxonomy-toolbar">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; flex: 1;">
+              <input type="text" id="discover-search-input" class="review-input" placeholder="Search 15,000+ genres (e.g. Telugu, Raga Yaman, Thrash Metal, Synthwave, Jazz)..." style="min-width: min(260px, 100%); width: 100%; flex: 1; padding: 9px 14px;">
+              <select id="discover-region-select" class="compare-select" style="min-width: 170px;">
+                <option value="">All Regions</option>
+                <option value="Global">Global</option>
+                <option value="India">India / South Asia</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK &amp; Europe</option>
+                <option value="Japan">Japan &amp; Korea</option>
+                <option value="Latin">Latin America</option>
+              </select>
+            </div>
+            <span id="discover-match-count" style="font-size: 12px; color: #c7c7cc; font-weight: 600;">Showing 1–48 of 15,310 genres</span>
+          </div>
+          <div class="macro-filter-bar" id="discover-macro-chips"></div>
+          <div class="taxonomy-directory-grid" id="discover-taxonomy-grid"></div>
+          <div class="pagination-bar" id="discover-pagination-bar">
+            <button type="button" class="action-pill-btn" id="discover-prev-btn">&larr; Previous</button>
+            <span id="discover-page-info" style="font-size: 12.5px; color: #c7c7cc; font-weight: 600;">Page 1 of 1</span>
+            <button type="button" class="action-pill-btn" id="discover-next-btn">Next &rarr;</button>
+          </div>
+
+          <div class="section-header" style="margin-top: 34px;">
+            <h2>Core Trained GTZAN Styles (10 Deep Learning Classes)</h2>
+          </div>
+          <div class="discover-genres-grid" id="discover-genres-grid">
+            <!-- Populated dynamically via /api/genres -->
+          </div>
+          <div class="section-header" style="margin-top: 28px;">
+            <h2>Extended Catalog &amp; World Music Taxonomy (AudioSet + Metadata Cross-Check)</h2>
+          </div>
+          <div class="discover-genres-grid" id="discover-extended-genres-grid"></div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 5B: EMOTION STUDIO — REAL-TIME FACIAL EMOTION RECOGNITION
+             ================================================================ -->
+        <section class="page-view" id="page-emotion-studio">
+          <div class="emotune-hero-card">
+            <div class="emotune-hero-head">
+              <div>
+                <div class="emotune-eyebrow" style="color: #fa2d48;">EMOTION STUDIO &bull; FER-2013 Real-Time Computer Vision</div>
+                <h2 style="margin: 4px 0 4px;">Live Facial Emotion Detection &amp; Adaptive Recommendations</h2>
+                <p style="font-size: 13px; color: var(--text-secondary); margin: 0; max-width: 720px;">
+                  Detects frontal expressions locally in memory with OpenCV + a pretrained FER-2013 classifier (7 expressions). Facial expressions are visual estimates, not definitive measurements of your true feelings — match your mood or intentionally shift it.
+                </p>
+              </div>
+              <span class="emotune-cap-pill" id="es-face-badge">Camera Stopped &bull; Privacy Protected</span>
+            </div>
+
+            <div class="es-studio-grid">
+              <!-- Left: Live Webcam + Overlay + Camera Controls -->
+              <div class="es-webcam-col">
+                <div class="es-webcam-wrap">
+                  <video id="es-webcam-video" autoplay playsinline muted class="es-webcam-video"></video>
+                  <canvas id="es-face-overlay" class="es-face-overlay"></canvas>
+                  <div id="es-cam-placeholder" class="es-cam-placeholder">
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    <span>Click <strong>Start Detection</strong> to preview webcam locally</span>
+                  </div>
+                </div>
+                <div id="es-cam-error-banner" class="emotune-alert-banner error" style="display:none; margin-top:10px;"></div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                  <button type="button" class="btn-primary" id="es-start-cam-btn">Start Detection</button>
+                  <button type="button" class="action-pill-btn" id="es-stop-cam-btn" disabled>Stop Camera</button>
+                  <button type="button" class="action-pill-btn primary" id="es-detect-reco-btn">Recommend Music for Mood</button>
+                </div>
+                <p style="font-size: 11.5px; color: #8e8e93; margin-top: 8px;">
+                  Zero image storage: frames are analyzed in RAM and never written to disk. Stop Camera turns off hardware capture immediately.
+                </p>
+              </div>
+
+              <!-- Right: Live Expression Breakdown + Match/Change Mode + Preferences -->
+              <div class="es-controls-col">
+                <div class="emotune-metrics-grid" style="grid-template-columns: repeat(2, 1fr);">
+                  <div class="emotune-stat-tile">
+                    <span class="emotune-stat-label">Detected Expression (Smoothed)</span>
+                    <strong id="es-detected-emotion" class="emotune-stat-val">Neutral</strong>
+                    <span id="es-detected-conf" class="emotune-stat-sub">Confidence: —</span>
+                  </div>
+                  <div class="emotune-stat-tile">
+                    <span class="emotune-stat-label">Mapped Music Mood</span>
+                    <strong id="es-mapped-mood" class="emotune-stat-val" style="font-size:14px;">Balanced, Chill &amp; Lo-Fi</strong>
+                    <span class="emotune-stat-sub">Override or shift mood below</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 12px;">
+                  <div class="emotune-field-label">7-Class FER-2013 Expression Distribution</div>
+                  <div id="es-prob-bars" class="emotune-prob-bars">
+                    <div style="font-size:12px; color:#8e8e93;">Start camera or choose an emotion below to view live expression scores.</div>
+                  </div>
+                </div>
+
+                <div class="es-mode-box">
+                  <div class="emotune-field-label">Recommendation Strategy</div>
+                  <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+                    <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+                      <input type="radio" name="es-mood-mode" id="es-mode-match" value="match" checked>
+                      <span><strong>Match My Mood</strong> (Resonate &amp; support)</span>
+                    </label>
+                    <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+                      <input type="radio" name="es-mood-mode" id="es-mode-change" value="change">
+                      <span><strong>Change My Mood</strong> (Intentional shift)</span>
+                    </label>
+                  </div>
+
+                  <div class="emotune-prefs-form" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+                    <div class="emotune-field-group">
+                      <label for="es-manual-emotion" class="emotune-field-label">Manual Emotion Override</label>
+                      <select id="es-manual-emotion" class="compare-select" style="width:100%;">
+                        <option value="">Use Live Face Detection</option>
+                        <option value="Happy">Happy</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Angry">Angry</option>
+                        <option value="Fearful">Fearful</option>
+                        <option value="Disgusted">Disgusted</option>
+                        <option value="Surprised">Surprised</option>
+                        <option value="Neutral">Neutral</option>
+                      </select>
+                    </div>
+                    <div class="emotune-field-group" id="es-target-mood-wrap" style="display:none;">
+                      <label for="es-target-mood" class="emotune-field-label">Target Mood to Shift Toward</label>
+                      <select id="es-target-mood" class="compare-select" style="width:100%;">
+                        <option value="Cheerful & Upbeat">Cheerful &amp; Upbeat</option>
+                        <option value="Calming & Peaceful">Calming &amp; Peaceful</option>
+                        <option value="Energized & Motivated">Energized &amp; Motivated</option>
+                        <option value="Focused & Chill Lo-Fi">Focused &amp; Chill Lo-Fi</option>
+                        <option value="Warm & Comforting">Warm &amp; Comforting</option>
+                      </select>
+                    </div>
+                    <div class="emotune-field-group">
+                      <label for="es-pref-language" class="emotune-field-label">Music Language</label>
+                      <select id="es-pref-language" class="compare-select" style="width:100%;">
+                        <option value="English">English</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Other">All Supported</option>
+                      </select>
+                    </div>
+                    <div class="emotune-field-group">
+                      <label for="es-genre-hint" class="emotune-field-label">Genre Classifier Integration</label>
+                      <input type="text" id="es-genre-hint" class="review-input" placeholder="e.g. Jazz, Classical, Rock..." style="width:100%; padding:8px 10px;">
+                    </div>
+                  </div>
+
+                  <label class="emotune-consent-row" style="margin-top:8px;">
+                    <input type="checkbox" id="es-consent-save-checkbox">
+                    <span>With my consent, save detected emotion metadata (never images) to session history.</span>
+                  </label>
+                </div>
+
+                <div style="margin-top:10px;">
+                  <div class="emotune-field-label">Current Session Expression Timeline</div>
+                  <div id="es-session-history" class="sp-chip-row">
+                    <span style="font-size:12px; color:#8e8e93;">Session timeline updates as expressions are detected.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="song-reco-panel">
+            <div style="margin-bottom:10px;">
+              <h3 style="margin:0 0 2px;">Emotion-Matched &amp; Non-Repeating Recommendations</h3>
+              <p id="es-reco-sub" style="font-size:12px; color:#8e8e93; margin:0;">Start camera detection or pick a mood strategy above to curate playable tracks.</p>
+            </div>
+            <div class="song-reco-grid" id="es-reco-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 6: EMOTUNE — APPLE MUSIC VOICE EMOTION AI & YOUTUBE STUDIO
+             ================================================================ -->
+        <section class="page-view" id="page-emotion-dj">
+          <!-- EMOTUNE Hero & System Readiness Strip -->
+          <div class="emotune-hero-card">
+            <div class="emotune-hero-head">
+              <div>
+                <div class="emotune-eyebrow">EMOTUNE &bull; Apple Music Spatial Voice &amp; Emotion Intelligence</div>
+                <h2 style="margin: 4px 0 6px;">Voice-Aware Music Discovery &amp; YouTube Player</h2>
+                <p style="font-size: 13px; color: #c7c7cc; margin: 0; max-width: 720px;">
+                  Speak naturally in your language. EMOTUNE combines vocal emotion recognition, multilingual speech recognition, situation context, and your preferences to curate and play full songs inside the embedded YouTube player.
+                </p>
+              </div>
+              <div class="emotune-status-pills" id="emotune-capabilities-bar">
+                <span class="emotune-cap-pill" id="cap-stt-pill">Whisper STT: Checking...</span>
+                <span class="emotune-cap-pill" id="cap-ser-pill">Voice SER: Checking...</span>
+                <span class="emotune-cap-pill" id="cap-yt-pill">YouTube API: Checking...</span>
+              </div>
+            </div>
+
+            <!-- 1. Microphone Recorder & Live Waveform Studio -->
+            <div class="emotune-voice-box">
+              <div class="emotune-voice-top">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <span class="emotune-rec-badge" id="emotune-rec-badge">Mic Idle &bull; Explicit Consent Required</span>
+                  <span class="emotune-timer" id="emotune-rec-timer">0:00</span>
+                </div>
+                <span class="emotune-privacy-note">
+                  Voice is processed strictly in-memory on submit and never saved to disk.
+                </span>
+              </div>
+
+              <canvas id="emotune-waveform-canvas" class="emotune-waveform-canvas" width="900" height="86" aria-label="Live Microphone Audio Waveform"></canvas>
+
+              <div class="emotune-voice-controls">
+                <button type="button" class="btn-primary" id="emotune-rec-start-btn">Start Voice Recording</button>
+                <button type="button" class="action-pill-btn" id="emotune-rec-stop-btn" disabled>Stop</button>
+                <button type="button" class="action-pill-btn" id="emotune-rec-retry-btn" style="display: none;">Record Again</button>
+                <button type="button" class="action-pill-btn primary" id="emotune-analyze-voice-btn" style="display: none; background: linear-gradient(135deg, #bf5af2, #0a84ff); border-color: transparent;">Analyze Voice &amp; Context</button>
+                <audio id="emotune-preview-audio" controls style="display: none; height: 34px; max-width: 260px;"></audio>
+              </div>
+
+              <div class="emotune-text-fallback-row">
+                <input type="text" id="emotune-manual-speech-input" class="review-input" placeholder="Or type/edit what you want to say (e.g. 'I feel lonely and had a difficult day, play calm Kannada songs')..." style="flex: 1; padding: 10px 14px;">
+                <button type="button" class="action-pill-btn" id="emotune-analyze-text-btn">Analyze Text &amp; Context</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. AI Analysis Dashboard vs User-Editable Preferences -->
+          <div class="emotune-dual-grid">
+            <!-- Left: AI-Detected Signals -->
+            <div class="emotune-panel" id="emotune-ai-dashboard">
+              <div class="emotune-panel-header">
+                <div>
+                  <div class="emotune-eyebrow" style="color: #64d2ff;">AI Analysis Dashboard (Detected Signals)</div>
+                  <h3 style="margin: 2px 0 0;">Vocal, Language &amp; Context Breakdown</h3>
+                </div>
+                <span class="match-count-badge" id="emotune-ai-source-tag">Awaiting Input</span>
+              </div>
+
+              <div id="emotune-uncertainty-banner" class="emotune-alert-banner" style="display: none;"></div>
+
+              <div class="emotune-metrics-grid">
+                <div class="emotune-stat-tile">
+                  <span class="emotune-stat-label">Detected Vocal Emotion</span>
+                  <strong id="emotune-vocal-emotion" class="emotune-stat-val">—</strong>
+                  <span id="emotune-vocal-conf" class="emotune-stat-sub">Confidence: —</span>
+                </div>
+                <div class="emotune-stat-tile">
+                  <span class="emotune-stat-label">Detected Language</span>
+                  <strong id="emotune-detected-lang" class="emotune-stat-val">—</strong>
+                  <span id="emotune-stt-tag" class="emotune-stat-sub">Speech ID: —</span>
+                </div>
+                <div class="emotune-stat-tile">
+                  <span class="emotune-stat-label">Textual Sentiment</span>
+                  <strong id="emotune-text-sentiment" class="emotune-stat-val">—</strong>
+                  <span id="emotune-text-score" class="emotune-stat-sub">Polarity: —</span>
+                </div>
+                <div class="emotune-stat-tile">
+                  <span class="emotune-stat-label">Identified Context</span>
+                  <strong id="emotune-detected-context" class="emotune-stat-val">—</strong>
+                  <span id="emotune-emotional-direction" class="emotune-stat-sub">Direction: —</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <label for="emotune-transcript-box" class="emotune-field-label">Speech Transcript (AI Transcribed — Editable)</label>
+                <textarea id="emotune-transcript-box" rows="2" class="review-input" placeholder="Your spoken words will appear here after recording, or type freely..." style="width: 100%; resize: vertical; padding: 9px 12px;"></textarea>
+              </div>
+
+              <div style="margin-top: 12px;">
+                <div class="emotune-field-label">Vocal SER Emotion Probabilities</div>
+                <div id="emotune-emotion-bars" class="emotune-prob-bars">
+                  <div style="font-size: 12px; color: #8e8e93;">Record or submit text to view vocal &amp; sentiment signals.</div>
+                </div>
+              </div>
+
+              <div class="emotune-disclaimer" id="emotune-disclaimer">
+                Note: EMOTUNE estimates vocal and textual cues strictly for personalized music discovery and does not diagnose medical or mental health conditions.
+              </div>
+            </div>
+
+            <!-- Right: User-Editable Preferences -->
+            <div class="emotune-panel" id="emotune-prefs-panel">
+              <div class="emotune-panel-header">
+                <div>
+                  <div class="emotune-eyebrow" style="color: #bf5af2;">User-Editable Preferences</div>
+                  <h3 style="margin: 2px 0 0;">Fine-Tune Your Music Intent</h3>
+                </div>
+                <button type="button" class="action-pill-btn" id="emotune-privacy-clear-btn" style="font-size: 11px; padding: 5px 10px;">Clear Saved History</button>
+              </div>
+
+              <div class="emotune-prefs-form">
+                <div class="emotune-field-group">
+                  <label for="pref-language" class="emotune-field-label">Preferred Music Language</label>
+                  <select id="pref-language" class="compare-select" style="width: 100%;">
+                    <option value="Kannada">Kannada</option>
+                    <option value="English" selected>English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Other">Other Supported Languages</option>
+                  </select>
+                </div>
+
+                <div class="emotune-field-group">
+                  <label for="pref-emotion-state" class="emotune-field-label">Current Emotional State (Confirm / Override AI)</label>
+                  <select id="pref-emotion-state" class="compare-select" style="width: 100%;">
+                    <option value="Happy">Happy</option>
+                    <option value="Sad">Sad</option>
+                    <option value="Angry">Angry</option>
+                    <option value="Anxious">Anxious</option>
+                    <option value="Lonely">Lonely</option>
+                    <option value="Stressed">Stressed</option>
+                    <option value="Motivated">Motivated</option>
+                    <option value="Calm" selected>Calm</option>
+                    <option value="Excited">Excited</option>
+                  </select>
+                </div>
+
+                <div class="emotune-field-group">
+                  <label for="pref-experience" class="emotune-field-label">What are you experiencing?</label>
+                  <select id="pref-experience" class="compare-select" style="width: 100%;">
+                    <option value="Academic pressure">Academic pressure</option>
+                    <option value="Relationship difficulties">Relationship difficulties</option>
+                    <option value="Loneliness">Loneliness</option>
+                    <option value="Work stress">Work stress</option>
+                    <option value="Overthinking">Overthinking</option>
+                    <option value="Personal difficulties">Personal difficulties</option>
+                    <option value="Celebration">Celebration</option>
+                    <option value="General relaxation" selected>General relaxation</option>
+                  </select>
+                </div>
+
+                <div class="emotune-field-group">
+                  <label for="pref-outcome" class="emotune-field-label">What would you like music to help you with?</label>
+                  <select id="pref-outcome" class="compare-select" style="width: 100%;">
+                    <option value="Relax" selected>Relax</option>
+                    <option value="Feel happier">Feel happier</option>
+                    <option value="Feel motivated">Feel motivated</option>
+                    <option value="Focus">Focus</option>
+                    <option value="Feel comforted">Feel comforted</option>
+                    <option value="Process emotions">Process emotions</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="emotune-consent-row">
+                <input type="checkbox" id="pref-autoplay-checkbox" checked>
+                <span>Auto-play a random sentiment-matched YouTube song immediately after voice/text analysis.</span>
+              </label>
+
+              <label class="emotune-consent-row">
+                <input type="checkbox" id="pref-consent-checkbox">
+                <span>Save my feedback (likes/dislikes) &amp; preferences so EMOTUNE improves over time.</span>
+              </label>
+
+              <button type="button" class="btn-primary" id="emotune-generate-reco-btn" style="width: 100%; justify-content: center; margin-top: 12px; padding: 12px 18px;">
+                Generate Personalized EMOTUNE Recommendations
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Apple Music Embedded YouTube Player + Queue & Playlists Drawer -->
+          <div class="emotune-player-stage" id="emotune-player-stage">
+            <div class="emotune-player-left">
+              <div class="emotune-yt-frame-wrap">
+                <div id="emotune-audio-art-fallback" class="emotune-audio-art-fallback">
+                  <div class="emotune-art-placeholder" id="emotune-stage-art">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                  </div>
+                  <div style="font-size: 12px; color: #a1a1aa;">Select any recommended or YouTube track to play cleanly in the persistent YouTube theater</div>
+                </div>
+              </div>
+
+              <div class="emotune-now-playing-info">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                  <div style="min-width: 0; flex: 1;">
+                    <div id="emotune-stage-title" style="font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ready for Listening</div>
+                    <div id="emotune-stage-artist" style="font-size: 12.5px; color: #a1a1aa;">EMOTUNE YouTube &amp; Studio Player</div>
+                  </div>
+                  <div style="display: flex; gap: 6px; align-items: center;">
+                    <button type="button" class="action-pill-btn" id="emotune-stage-prev-btn" style="padding: 6px 10px; font-size: 12px;">Prev</button>
+                    <button type="button" class="action-pill-btn primary" id="emotune-stage-play-btn" style="padding: 6px 14px; font-size: 12px;">Play / Pause</button>
+                    <button type="button" class="action-pill-btn" id="emotune-stage-next-btn" style="padding: 6px 10px; font-size: 12px;">Next</button>
+                  </div>
+                </div>
+                <div class="emotune-reco-explain-box" id="emotune-stage-explanation">
+                  Recommendation explanation will appear here when a song starts playing.
+                </div>
+              </div>
+            </div>
+
+            <div class="emotune-player-right">
+              <div class="emotune-queue-tabs">
+                <button type="button" class="emotune-qtab active" data-qtab="queue">Playing Queue (<span id="emotune-queue-count">0</span>)</button>
+                <button type="button" class="emotune-qtab" data-qtab="playlists">Playlists (<span id="emotune-pl-count">1</span>)</button>
+              </div>
+              <div id="emotune-queue-pane" class="emotune-queue-list">
+                <div style="padding: 18px; text-align: center; font-size: 12px; color: #8e8e93;">Queue is empty. Generate recommendations or add songs below.</div>
+              </div>
+              <div id="emotune-playlists-pane" class="emotune-queue-list" style="display: none;">
+                <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                  <input type="text" id="emotune-new-pl-input" class="review-input" placeholder="New playlist name..." style="flex: 1; padding: 6px 10px; font-size: 12px;">
+                  <button type="button" class="action-pill-btn primary" id="emotune-create-pl-btn" style="padding: 6px 10px; font-size: 12px;">Create</button>
+                </div>
+                <select id="emotune-active-pl-select" class="compare-select" style="width: 100%; margin-bottom: 8px;"></select>
+                <div id="emotune-pl-tracks-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Personalized Recommendations Grid + Search / Legacy Chat -->
+          <div class="song-reco-panel" style="margin-bottom: 18px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h3 id="emotune-reco-heading" style="margin: 0 0 2px;">Personalized YouTube &amp; Library Recommendations</h3>
+                <p id="emotune-reco-sub" style="font-size: 12px; color: #9ca3af; margin: 0;">Multi-factor scored by voice emotion, sentiment, context, language, outcome &amp; feedback.</p>
+              </div>
+              <span class="match-count-badge" id="emotune-reco-count">0 Tracks</span>
+            </div>
+            <div class="song-reco-grid" id="emotune-reco-grid"></div>
+          </div>
+
+          <!-- Preserved Search Bar & Quick Catalog Explorer -->
+          <div class="emotion-search-bar-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div class="card-eyebrow" style="color: #fa2d48; font-weight: 700;">YouTube 100M+ Live Catalog + YouTube Music + Studio Library</div>
+                <h3 style="margin: 2px 0 4px;">Direct Song Search, URL/ID Embed &amp; Emotion Chat</h3>
+              </div>
+              <span class="match-count-badge" id="emotion-catalog-scope-badge">100M+ YouTube Live Ready</span>
+            </div>
+            <div class="global-search-row">
+              <select id="global-search-lang-select" class="compare-select" style="min-width: 145px;">
+                <option value="">All Languages</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="English">English</option>
+                <option value="Punjabi">Punjabi</option>
+              </select>
+              <input type="text" id="global-song-search-input" class="review-input" placeholder="Search any of 100M+ YouTube songs, artist, language, or paste any YouTube URL / Video ID..." style="flex: 1; min-width: min(240px, 100%); width: 100%; padding: 10px 14px;">
+              <button type="button" class="btn-primary" id="global-song-search-btn" style="padding: 10px 18px;">Search 100M+ Songs</button>
+            </div>
+            <div id="loudly-studio-bar" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="match-count-badge" id="loudly-status-pill" style="background: rgba(16,185,129,0.12); color: #6ee7b7; border-color: rgba(16,185,129,0.3);">Loudly Music API: Checking...</span>
+                <button type="button" class="action-pill-btn" id="loudly-change-key-btn" style="display: none; font-size: 11px; padding: 5px 10px;">Change Key</button>
+              </div>
+              <div id="loudly-key-box" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; justify-content: flex-end;">
+                <input type="password" id="loudly-api-key-input" class="review-input" placeholder="Paste your Loudly API Key (direct full MP3s)..." style="max-width: 300px; width: 100%; padding: 7px 12px; font-size: 12.5px;">
+                <button type="button" class="action-pill-btn primary" id="loudly-connect-btn" style="padding: 7px 14px; font-size: 12px;">Connect Loudly API</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="emotion-dj-grid">
+            <div class="emotion-chat-panel">
+              <div>
+                <h3 style="margin: 0 0 4px;">Quick Mood Chat</h3>
+                <p style="font-size: 12px; color: #9ca3af; margin: 0;">Or tap a quick mood preset for instant catalog + YouTube Music picks:</p>
+              </div>
+              <div class="emotion-chips-row" id="emotion-quick-chips">
+                <button type="button" class="emotion-quick-chip" data-prompt="I am feeling stressed and overwhelmed, play calm relaxing songs">Stressed &rarr; Calm</button>
+                <button type="button" class="emotion-quick-chip" data-prompt="I am heartbroken and sad tonight, recommend deep comforting songs">Sad / Comfort</button>
+                <button type="button" class="emotion-quick-chip" data-prompt="Super happy and excited! Give me upbeat party dance hits">Happy &amp; Party</button>
+                <button type="button" class="emotion-quick-chip" data-prompt="I feel romantic and in love, suggest soft romantic melodies">Romantic Love</button>
+                <button type="button" class="emotion-quick-chip" data-prompt="Hyped for gym workout! Give me powerful energetic tracks">Gym &amp; Hype</button>
+                <button type="button" class="emotion-quick-chip" data-prompt="Need deep focus instrumental music for studying">Deep Focus</button>
+              </div>
+              <div class="emotion-chat-messages" id="emotion-chat-messages">
+                <div class="chat-bubble ai">
+                  <div class="chat-emotion-badge">EMOTUNE Chat</div>
+                  <div>Speak above in the Voice Studio or ask here in plain text for YouTube Music &amp; local songs.</div>
+                </div>
+              </div>
+              <div class="emotion-chat-form">
+                <input type="text" id="emotion-chat-input" class="review-input" placeholder="Ask by mood, situation, or language..." style="flex: 1; padding: 10px 12px;">
+                <button type="button" class="action-pill-btn primary" id="emotion-chat-send-btn" style="padding: 10px 16px;">Ask AI</button>
+                <button type="button" class="action-pill-btn" id="loudly-generate-btn" title="Generate a full direct MP3 song with Loudly AI" style="padding: 10px 14px; border-color: rgba(16,185,129,0.4); color: #6ee7b7; display: none;">&#10024; Loudly MP3</button>
+              </div>
+            </div>
+
+            <div class="song-reco-panel">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                <div>
+                  <h3 id="emotion-results-heading" style="margin: 0 0 2px;">Catalog &amp; YouTube Search Results</h3>
+                  <p id="emotion-results-sub" style="font-size: 12px; color: #9ca3af; margin: 0;">Play inside app via YouTube player or native HTML5 audio.</p>
+                </div>
+                <span class="match-count-badge" id="emotion-results-count">0 Tracks</span>
+              </div>
+              <div class="song-reco-grid" id="emotion-songs-grid"></div>
+              <div style="margin-top: 14px; text-align: center;">
+                <button type="button" class="action-pill-btn" id="emotion-load-more-btn" style="padding: 8px 18px; font-size: 12px;">Load More Songs (+48)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 6B: SONICPLAY — HANDS-FREE "HEY SONICPLAY" VOICE-ACTIVATED ANALYSIS
+             ================================================================ -->
+        <section class="page-view" id="page-sonicplay">
+          <div class="sp-stage-card" id="sonicplay-stage-card" data-sp-state="IDLE">
+            <div class="sp-stage-top">
+              <div>
+                <div class="emotune-eyebrow" style="color: #64d2ff;">SONICPLAY &bull; Hands-Free Voice-Activated Audio Intelligence</div>
+                <h2 style="margin: 4px 0 4px;">Say &ldquo;HEY SONICPLAY&rdquo; to Record &amp; Analyze Automatically</h2>
+                <p style="font-size: 13px; color: #c7c7cc; margin: 0; max-width: 720px;">
+                  No Start or Stop clicks needed. Wake monitoring runs only inside this open active tab with your permission and never stores raw mic audio unless you explicitly save.
+                </p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="match-count-badge" id="sp-caps-badge">AI Pipeline Ready</span>
+                <span class="sp-state-pill" id="sp-state-pill">IDLE</span>
+              </div>
+            </div>
+
+            <div class="sp-center-orb-stage">
+              <div class="sp-mic-orbit" id="sp-mic-orbit">
+                <div class="sp-mic-halo"></div>
+                <div class="sp-mic-core">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </div>
+              </div>
+              <div class="grok-scanner-orbit" id="sp-analyzing-orbit" style="display:none; width:82px; height:82px;">
+                <div class="grok-scanner-ring"></div>
+                <div class="grok-scanner-inner"></div>
+                <div class="grok-scanner-core"></div>
+              </div>
+
+              <div class="sp-status-text-block">
+                <h3 id="sp-state-headline" style="margin: 0 0 4px; font-size: 22px; color: #fff;">Say &ldquo;HEY SONICPLAY&rdquo; to begin.</h3>
+                <p id="sp-state-subline" style="margin: 0; font-size: 13px; color: #a1a1aa;">Enable hands-free monitoring below, or capture audio immediately.</p>
+              </div>
+              <div class="emotune-timer" id="sp-rec-timer" style="font-size: 22px;">0:00</div>
+            </div>
+
+            <canvas id="sp-waveform-canvas" class="emotune-waveform-canvas" width="900" height="92" aria-label="SonicPlay Live Audio Waveform"></canvas>
+
+            <div class="sp-vad-row">
+              <span style="font-size: 11.5px; color: #8e8e93; min-width: 90px;">Voice Activity (VAD)</span>
+              <div class="sp-vad-track"><div class="sp-vad-fill" id="sp-vad-fill"></div></div>
+            </div>
+
+            <div class="sp-countdown-wrap" id="sp-countdown-wrap" style="display:none;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:#ffd60a; margin-bottom:4px;">
+                <span>Silence Detected &mdash; Keep speaking to continue</span>
+                <strong id="sp-countdown-label">Stopping in 2.5s...</strong>
+              </div>
+              <div class="sp-countdown-track"><div class="sp-countdown-bar" id="sp-countdown-bar"></div></div>
+            </div>
+
+            <div id="sp-notice-banner" class="emotune-alert-banner" style="display:none; margin-top:10px;"></div>
+
+            <div class="sp-controls-bar">
+              <button type="button" class="action-pill-btn" id="sp-wake-toggle-btn">Enable &ldquo;HEY SONICPLAY&rdquo;</button>
+              <button type="button" class="btn-primary" id="sp-manual-rec-btn">Capture Now (Auto-VAD)</button>
+              <button type="button" class="action-pill-btn" id="sp-stop-btn" disabled>Stop &amp; Analyze</button>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#c7c7cc; margin-left:auto;">
+                Silence Auto-Stop:
+                <select id="sp-silence-select" class="compare-select" style="min-width:120px; padding:6px 10px;">
+                  <option value="1500">1.5 sec</option>
+                  <option value="2000">2.0 sec</option>
+                  <option value="2500" selected>2.5 sec (Default)</option>
+                  <option value="3000">3.0 sec</option>
+                  <option value="4000">4.0 sec</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="sp-results-panel" class="sp-results-panel" style="display:none;"></div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 6: YOUR LIBRARY (HISTORY & SIDE-BY-SIDE COMPARISON)
+             ================================================================ -->
+        <section class="page-view" id="page-library">
+          <div class="section-header">
+            <h2>Analysis History &amp; Song Comparison</h2>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <input type="text" id="library-search-input" placeholder="Search filename or genre..." class="review-input" style="width: 220px; padding: 7px 12px;">
+              <button class="btn-secondary" id="refresh-library-btn" style="padding: 6px 14px; font-size: 12px;">Refresh</button>
+            </div>
+          </div>
+
+          <!-- Compare Two Tracks Panel -->
+          <div class="compare-controls-bar">
+            <span style="font-size: 12px; font-weight: 700; color: #c4b5fd; text-transform: uppercase; letter-spacing: 0.06em;">Compare Two Songs:</span>
+            <select id="compare-select-a" class="compare-select"><option value="">Select Track A...</option></select>
+            <select id="compare-select-b" class="compare-select"><option value="">Select Track B...</option></select>
+            <button type="button" class="action-pill-btn primary" id="run-compare-btn">Compare Selected</button>
+          </div>
+          <div id="compare-results-panel" class="dashboard-card" style="display: none; margin-bottom: 18px;"></div>
+
+          <div class="library-table-container">
+            <table class="library-table">
+              <thead>
+                <tr>
+                  <th>Track</th>
+                  <th>Predicted Genre</th>
+                  <th>Confidence</th>
+                  <th>Duration</th>
+                  <th>Date Analyzed</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="library-table-body">
+                <!-- Populated via /api/history -->
+              </tbody>
+            </table>
+            <div class="empty-state" id="library-empty-state" style="display: none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+              <h4>No Tracks Analyzed Yet</h4>
+              <p>Upload a song in the Song &amp; Genre Analyzer to see its classification history recorded here.</p>
+            </div>
+          </div>
+          <!-- Favorites ❤️ & Listening History in Music Library -->
+          <div class="section-header" style="margin-top: 26px;">
+            <h2>Saved Favorites (&hearts;)</h2>
+            <span class="match-count-badge" id="library-favorites-count">0 Favorites</span>
+          </div>
+          <div class="song-reco-grid" id="library-favorites-grid" style="margin-bottom: 24px;"></div>
+
+          <div class="section-header">
+            <h2>Recent Listening History</h2>
+          </div>
+          <div class="library-table-container" style="margin-bottom: 18px;">
+            <table class="library-table">
+              <thead>
+                <tr>
+                  <th>Song</th>
+                  <th>Artist</th>
+                  <th>Mood / Genre</th>
+                  <th>Played At</th>
+                  <th>Play</th>
+                </tr>
+              </thead>
+              <tbody id="listening-history-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 7: ML DASHBOARD
+             ================================================================ -->
+        <section class="page-view" id="page-dashboard">
+          <div class="discover-header-block">
+            <h2>Deep Learning Evaluation Dashboard</h2>
+            <p>Genuine evaluation metrics computed from held-out GTZAN test partitions with zero track leakage.</p>
+          </div>
+
+          <!-- Top Metric Stats Grid -->
+          <div class="metrics-stat-grid">
+            <div class="metric-stat-card">
+              <span class="metric-stat-label">Test Accuracy (Slice)</span>
+              <div class="metric-stat-value" id="dash-test-acc">--%</div>
+              <span class="metric-stat-subtext" id="dash-test-slices">1,510 slices evaluated</span>
+            </div>
+            <div class="metric-stat-card">
+              <span class="metric-stat-label">Test Accuracy (Song)</span>
+              <div class="metric-stat-value" id="dash-track-acc">--%</div>
+              <span class="metric-stat-subtext">Ensemble voted per song</span>
+            </div>
+            <div class="metric-stat-card">
+              <span class="metric-stat-label">Best Validation Acc</span>
+              <div class="metric-stat-value" id="dash-val-acc">--%</div>
+              <span class="metric-stat-subtext">Early-stopped checkpoint</span>
+            </div>
+            <div class="metric-stat-card">
+              <span class="metric-stat-label">Model Parameters</span>
+              <div class="metric-stat-value" id="dash-params">--</div>
+              <span class="metric-stat-subtext">4-Stage PyTorch CNN</span>
+            </div>
+          </div>
+
+          <!-- Interactive Data-Driven ML Charts -->
+          <div class="audiolab-charts-grid" style="margin-bottom: 18px;">
+            <div class="dashboard-card">
+              <h3>Training vs Validation Accuracy &amp; Loss (22 Epochs)</h3>
+              <div style="height: 240px; position: relative; margin-top: 10px;"><canvas id="dash-training-chart"></canvas></div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Dual-Y-Axis Epoch Line Chart (Accuracy % vs. Cross-Entropy Loss)</span>
+                <span class="chart-type-desc">Tracks CNN learning over 22 epochs with solid Accuracy curves on the left axis and dashed Loss curves on the right axis.</span>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <h3>Per-Class Precision, Recall &amp; F1 Comparison</h3>
+              <div style="height: 240px; position: relative; margin-top: 10px;"><canvas id="dash-prf-chart"></canvas></div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Multi-Series Grouped Bar Chart (Precision, Recall &amp; F1-Score)</span>
+                <span class="chart-type-desc">Compares Precision, Recall, and harmonic F1-Score across all 10 held-out GTZAN genres on unseen full-song tests.</span>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <h3>Model Architecture &amp; Ensemble Comparison</h3>
+              <div style="height: 220px; position: relative; margin-top: 10px;"><canvas id="dash-model-compare-chart"></canvas></div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Architecture Benchmark Vertical Bar Chart (Accuracy %)</span>
+                <span class="chart-type-desc">Compares standalone PyTorch CNN, LightGBM tabular trees, and the combined 0.65 CNN + 0.35 LightGBM Hybrid Ensemble.</span>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <h3>GTZAN Dataset Split Distribution (Leakage-Free)</h3>
+              <div style="height: 220px; position: relative; margin-top: 10px;"><canvas id="dash-split-chart"></canvas></div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Doughnut Partition Chart (Track-Level Split Counts)</span>
+                <span class="chart-type-desc">Illustrates the strict 699 Train / 149 Validation / 151 Test track split preventing same-song clips from leaking across test partitions.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Confusion Matrix Grid -->
+          <div class="dashboard-card" style="margin-bottom: 18px;">
+            <h3>Interactive Held-Out Confusion Matrix (1,510 Test Slices)</h3>
+            <div style="overflow-x: auto; margin-top: 10px;" id="dash-cm-interactive"></div>
+            <div class="chart-type-caption">
+              <span class="chart-type-pill">Graph Type: 10×10 Confusion Matrix Heatmap Table (True vs. Predicted Genre)</span>
+              <span class="chart-type-desc">Displays exact slice counts and percentages across 1,510 held-out test slices so diagonal accuracy and genre overlaps stand out clearly.</span>
+            </div>
+          </div>
+
+          <!-- Visuals: Rendered Confusion Matrix & Training Curves Images -->
+          <div class="dashboard-visuals-grid">
+            <div class="dashboard-card">
+              <h3>Confusion Matrix Figure</h3>
+              <div class="dashboard-img-container">
+                <img id="dash-cm-img" src="/static/generated/metrics/confusion_matrix.png" alt="Confusion Matrix Heatmap" onerror="this.src='/static/test_magma.png'">
+              </div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Seaborn 10×10 Confusion Matrix Heatmap Image (PNG)</span>
+                <span class="chart-type-desc">Saved static evaluation heatmap proving high diagonal accuracy across Classical, Metal, Jazz, and Blues test slices.</span>
+              </div>
+            </div>
+            <div class="dashboard-card">
+              <h3>Training Curves Figure</h3>
+              <div class="dashboard-img-container">
+                <img id="dash-curves-img" src="/static/generated/metrics/training_curves.png" alt="Training Loss and Accuracy Curves" onerror="this.src='/static/test_magma.png'">
+              </div>
+              <div class="chart-type-caption">
+                <span class="chart-type-pill">Graph Type: Matplotlib Dual-Panel Training Loss &amp; Accuracy Plot (PNG)</span>
+                <span class="chart-type-desc">Recorded academic training history curve confirming convergence to 86.11% best validation slice accuracy without overfitting.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Per-Genre Classification Report Table -->
+          <div class="classification-table-container">
+            <h3>Per-Genre Precision, Recall & F1-Score</h3>
+            <table class="class-report-table">
+              <thead>
+                <tr>
+                  <th>Genre</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>Test Support</th>
+                </tr>
+              </thead>
+              <tbody id="dash-report-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 8: ABOUT PROJECT
+             ================================================================ -->
+        <section class="page-view" id="page-about">
+          <div class="about-container">
+            <div class="about-section-card" style="border: 1px solid rgba(250, 45, 72, 0.35); background: linear-gradient(135deg, rgba(250, 45, 72, 0.08), rgba(28, 28, 30, 0.9));">
+              <h3>Complete Project Reference Guide (Download PDF &amp; Word)</h3>
+              <p>Download the complete 7-section project guide explaining every acronym &amp; full form, full tech stack, deep learning CNN + LightGBM + AudioSet models, 15,395-genre engine, backend pipeline, all 8 UI tabs, and all 22 graphs in one clear sentence with real song examples.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+                <a href="/api/download-guide/pdf" download="AI_Music_Intelligence_Project_Guide.pdf" class="action-pill-btn primary" style="text-decoration: none; padding: 10px 20px; font-size: 13px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Download PDF Guide (.pdf)
+                </a>
+                <a href="/api/download-guide/docx" download="AI_Music_Intelligence_Project_Guide.docx" class="action-pill-btn" style="text-decoration: none; padding: 10px 20px; font-size: 13px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Download Word Document (.docx)
+                </a>
+              </div>
+            </div>
+
+            <div class="about-section-card">
+              <h3>1. Problem Formulation & Objective</h3>
+              <p>Music Genre Classification (MGC) is a core problem in Music Information Retrieval (MIR). Given an arbitrary audio recording, the objective is to algorithmically determine which categorical genre best describes its harmonic, rhythmic, and timbral properties. While musical genres are human cultural constructs with fluid boundaries, statistical acoustic signatures provide strong discriminatory features for autonomous categorization.</p>
+            </div>
+
+            <div class="about-section-card">
+              <h3>2. Acoustic Feature Extraction: Log-Mel Spectrograms</h3>
+              <p>Raw 1D audio waveforms represent sound pressure over time at 22,050 samples per second. To make this information interpretable to deep learning vision architectures, we transform time-domain signals into 2D time-frequency representations using the Short-Time Fourier Transform (STFT):</p>
+              <p style="margin: 12px 0; padding: 12px; background: rgba(0,0,0,0.4); border-radius: 8px; font-family: monospace;">
+                STFT{x[n]}(m, \omega) = \sum_{n=-\infty}^{\infty} x[n] w[n-m] e^{-j\omega n}
+              </p>
+              <p>Frequencies are then mapped through triangular Mel-scale filterbanks (128 bins) modeling the human auditory system's non-linear perception of pitch (sensitive to low-frequency intervals, coarser at high frequencies), followed by logarithmic decibel scaling.</p>
+            </div>
+
+            <div class="about-section-card">
+              <h3>3. Deep Convolutional Neural Network (CNN) Architecture</h3>
+              <p>Our custom PyTorch architecture treats the 2D Mel Spectrogram (128 frequency bins &times; 130 time frames) as an image containing spatial acoustic motifs:</p>
+              <ul>
+                <li><strong>Vertical patterns:</strong> Represent harmonic pitch structures, chord formants, and instrumental timbres.</li>
+                <li><strong>Horizontal patterns:</strong> Represent rhythm, tempo, drum transients, and note sustains over time.</li>
+                <li><strong>Regularization:</strong> 4 convolutional stages with Batch Normalization, ReLU activations, Spatial Dropout (0.20–0.35), Adaptive Average Pooling, and a Dense classification head to combat overfitting.</li>
+              </ul>
+            </div>
+
+            <div class="about-section-card">
+              <h3>4. GTZAN Dataset & Data-Quality Mitigations</h3>
+              <p>The GTZAN dataset contains 1,000 thirty-second audio tracks across 10 distinct genres. Historically, standard random splitting causes critical <strong>data leakage</strong>: when 30-second songs are divided into 3-second slices, randomly shuffling slices places adjacent slices of the same recording into both training and test sets, artificially inflating reported test accuracy.</p>
+              <p style="margin-top: 10px;">Our pipeline prevents this by strictly partitioning data at the <strong>Track ID level</strong> (70% train, 15% validation, 15% test). Furthermore, known corrupted audio files such as <code>jazz.00054.wav</code> are automatically identified and isolated.</p>
+            </div>
+
+            <div class="about-section-card">
+              <h3>5. Limitations & Academic Integrity</h3>
+              <p>While the model achieves strong classification performance on GTZAN, test set accuracy cannot be assumed to represent arbitrary real-world music performance without evaluating independent contemporary audio. Production deployment requires accounting for modern mixing styles, multi-genre fusion, audio compression artifacts, and cross-cultural music forms.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 9: SETTINGS & APPLE MUSIC LIGHT / DARK APPEARANCE
+             ================================================================ -->
+        <section class="page-view" id="page-settings">
+          <div class="discover-header-block">
+            <h2>Settings, Appearance &amp; Privacy</h2>
+            <p>Customize Light/Dark mode, default recommendation strategy, preferred language, and privacy controls.</p>
+          </div>
+
+          <div class="emotune-dual-grid">
+            <div class="emotune-panel">
+              <div class="emotune-field-label">Appearance Theme</div>
+              <h3 id="settings-theme-label" style="margin:4px 0 8px;">Obsidian Dark Mode</h3>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">Switch between crisp Apple Music white/neutral surfaces and Obsidian dark vibrancy with crimson accent.</p>
+              <button type="button" class="btn-primary" id="settings-theme-toggle">Switch to Light Mode</button>
+            </div>
+
+            <div class="emotune-panel">
+              <div class="emotune-prefs-form">
+                <div class="emotune-field-group">
+                  <label for="settings-pref-language" class="emotune-field-label">Default Music Language</label>
+                  <select id="settings-pref-language" class="compare-select" style="width:100%;">
+                    <option value="English">English</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Other">All Supported</option>
+                  </select>
+                </div>
+                <div class="emotune-field-group">
+                  <label for="settings-pref-mood-mode" class="emotune-field-label">Default Mood Mode</label>
+                  <select id="settings-pref-mood-mode" class="compare-select" style="width:100%;">
+                    <option value="match">Match My Mood</option>
+                    <option value="change">Change My Mood</option>
+                  </select>
+                </div>
+                <div class="emotune-field-group" style="grid-column: 1 / -1;">
+                  <label for="settings-pref-genres" class="emotune-field-label">Favorite Genres (Comma-separated)</label>
+                  <input type="text" id="settings-pref-genres" class="review-input" placeholder="e.g. Classical, Jazz, Kannada Melody, Indie Pop" style="width:100%; padding:8px 12px;">
+                </div>
+              </div>
+              <label class="emotune-consent-row" style="margin-top:10px;">
+                <input type="checkbox" id="settings-save-emotion-consent">
+                <span>Allow saving facial emotion session metadata (never stores images).</span>
+              </label>
+              <button type="button" class="btn-primary" id="settings-save-btn" style="margin-top:12px;">Save Preferences</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       UNIVERSAL FLOATING YOUTUBE 100M+ PLAYER THEATER (ACTIVE ON ALL PAGES)
+       ==================================================================== -->
+  <div id="yt-universal-theater" class="yt-universal-theater hidden">
+    <div class="yt-theater-bar">
+      <div style="min-width:0; flex:1;">
+        <div id="yt-theater-title" style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">YouTube Live Player</div>
+        <div id="yt-theater-sub" style="font-size:10.5px; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Embedded YouTube Stream</div>
+      </div>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button type="button" class="action-pill-btn" id="yt-theater-size-btn" style="padding:3px 8px; font-size:10.5px;">Mini</button>
+        <button type="button" class="action-pill-btn" id="yt-theater-hide-btn" style="padding:3px 8px; font-size:10.5px;">&times;</button>
+      </div>
+    </div>
+    <div class="yt-theater-frame-slot">
+      <div id="yt-player-host" class="emotune-yt-iframe"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       PERSISTENT BOTTOM MUSIC PLAYER
+       ==================================================================== -->
+  <footer class="music-player-bar">
+    <!-- Player Left: Track Details -->
+    <div class="player-left">
+      <div class="player-art" id="player-art-box">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </div>
+      <div class="player-meta">
+        <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
+          <div class="player-title" id="player-track-title">No Audio Loaded</div>
+          <div class="player-playing-eq" id="player-playing-eq" aria-hidden="true">
+            <span class="player-eq-bar"></span>
+            <span class="player-eq-bar"></span>
+            <span class="player-eq-bar"></span>
+            <span class="player-eq-bar"></span>
+          </div>
+        </div>
+        <div class="player-subtitle" id="player-track-subtitle">Select or upload a song</div>
+      </div>
+    </div>
+
+    <!-- Player Center: Controls & Scrub Bar -->
+    <div class="player-center">
+      <div class="player-buttons">
+        <button class="player-control-btn" id="player-shuffle-btn" title="Shuffle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        </button>
+        <button class="player-control-btn" id="player-prev-btn" title="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line></svg>
+        </button>
+        <button class="player-play-btn" id="player-play-toggle" title="Play / Pause">
+          <svg id="player-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+        <button class="player-control-btn" id="player-next-btn" title="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line></svg>
+        </button>
+        <button class="player-control-btn" id="player-repeat-btn" title="Repeat: Off">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+      </div>
+      <div class="scrub-container">
+        <span class="scrub-time" id="player-current-time">0:00</span>
+        <input type="range" class="scrub-slider" id="player-scrub-slider" min="0" max="100" value="0">
+        <span class="scrub-time" id="player-total-time">0:00</span>
+      </div>
+    </div>
+
+    <!-- Player Right: Favorite ❤️, Queue & Volume Controls -->
+    <div class="player-right">
+      <button class="player-control-btn" id="player-fav-btn" title="Save to Favorites">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      </button>
+      <button class="player-control-btn" id="player-queue-btn" title="Open Playing Queue">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="player-control-btn" id="player-mute-btn" title="Mute">
+        <svg id="volume-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+      <input type="range" class="volume-slider" id="player-volume-slider" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       ANDROID MOBILE BOTTOM TAB NAVIGATION BAR (VISIBLE <= 768px)
+       ==================================================================== -->
+  <nav class="android-bottom-nav" id="android-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="android-nav-item active" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="android-nav-item" data-page="analyzer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+      <span>Analyze</span>
+    </button>
+    <button type="button" class="android-nav-item" data-page="emotion-dj">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+      <span>EMOTUNE</span>
+    </button>
+    <button type="button" class="android-nav-item" data-page="discover">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+      <span>Discover</span>
+    </button>
+    <button type="button" class="android-nav-item" id="android-nav-more-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Apple Music Frosted Lightbox Modal (Spectrogram Zoom & Genre Profile) -->
+  <div class="am-modal-overlay" id="am-modal-overlay">
+    <div class="am-modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+        <div>
+          <div class="card-eyebrow" id="am-modal-eyebrow" style="color: #fa2d48; font-weight: 700;">Acoustic Inspector</div>
+          <h3 id="am-modal-title" style="color: #fff; margin: 2px 0 0;">Inspector</h3>
+        </div>
+        <button type="button" class="action-pill-btn" id="am-modal-close-btn">Close &times;</button>
+      </div>
+      <div id="am-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Chart.js Visualization Engine -->
+  <script src="/static/js/chart.min.js?v=20261219_emotune"></script>
+
+  <!-- Official YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api" async></script>
+
+  <!-- Unified Epic-Inspired Motion System -->
+  <script src="/static/js/motion.js?v=20261219_emotune"></script>
+
+  <!-- Application Logic & EMOTUNE Voice/Player Engine -->
+  <script src="/static/js/app.js?v=20261219_emotune"></script>
+  <script src="/static/js/emotune.js?v=20261219_emotune"></script>
+  <script src="/static/js/sonicplay.js?v=20261219_sp"></script>
+  <script src="/static/js/emotion_studio.js?v=20261221_fer"></script>
+</body>
+</html>
